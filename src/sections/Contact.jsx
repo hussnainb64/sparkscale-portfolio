@@ -19,16 +19,38 @@ function validate(v) {
   return e
 }
 
-function compose(v) {
+// Collapses runs of blank lines and trims, so pasted text stays tidy.
+const clean = (s) => s.trim().replace(/\n{3,}/g, '\n\n')
+
+/** WhatsApp: structured enquiry using WhatsApp formatting (*bold*, _italic_). */
+function composeWhatsApp(v) {
   return [
-    `Hello Hussnain,`,
+    `*New Project Enquiry — SparkScale*`,
     ``,
-    v.message.trim(),
+    `*Name:* ${v.name.trim()}`,
+    `*Email:* ${v.email.trim()}`,
+    `*Subject:* ${v.subject.trim()}`,
     ``,
-    `— ${v.name.trim()}`,
-    `Email: ${v.email.trim()}`,
-    `Subject: ${v.subject.trim()}`,
-    `(Sent from the SparkScale website)`,
+    `*Message:*`,
+    clean(v.message),
+    ``,
+    `_Sent via the contact form on sparkscale.online_`,
+  ].join('\n')
+}
+
+/** Email: plain-text letter (email clients don't render WhatsApp markup). */
+function composeEmail(v) {
+  return [
+    `Dear Hussnain,`,
+    ``,
+    clean(v.message),
+    ``,
+    `Kind regards,`,
+    v.name.trim(),
+    v.email.trim(),
+    ``,
+    `—`,
+    `Sent via the contact form on sparkscale.online`,
   ].join('\n')
 }
 
@@ -82,11 +104,11 @@ export default function Contact() {
       document.getElementById(Object.keys(e)[0])?.focus()
       return
     }
-    const body = compose(values)
     if (channel === 'whatsapp') {
-      window.open(`${brand.whatsappUrl}?text=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer')
+      window.open(`${brand.whatsappUrl}?text=${encodeURIComponent(composeWhatsApp(values))}`, '_blank', 'noopener,noreferrer')
     } else {
-      window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(values.subject.trim())}&body=${encodeURIComponent(body)}`
+      const subject = `Project Enquiry: ${values.subject.trim()}`
+      window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeEmail(values))}`
     }
     setSent(channel)
   }
