@@ -43,7 +43,8 @@ function siteMeta(siteUrl) {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
-    plugins: [react(), tailwindcss(), siteMeta(env.SITE_URL)],
+    // The live domain; override with SITE_URL if the site ever moves.
+    plugins: [react(), tailwindcss(), siteMeta(env.SITE_URL || 'https://sparkscale.online')],
     build: { chunkSizeWarningLimit: 1200 },
   }
 })
