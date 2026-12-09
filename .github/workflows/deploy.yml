@@ -1,0 +1,47 @@
+# Builds the site on every push to main and publishes the ready-to-serve files
+# (the contents of dist/) to the `deploy` branch. Hostinger's Git deployment
+# pulls the `deploy` branch straight into public_html — no build step needed there.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Set your domain under Settings → Secrets and variables → Actions → Variables
+      # as SITE_URL (e.g. https://yourdomain.com) to generate the sitemap and
+      # absolute social-preview links. The build still works without it.
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Publish dist/ to the deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: deploy
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: Deploy ${{ github.sha }}
