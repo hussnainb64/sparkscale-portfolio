@@ -44,7 +44,7 @@ There is no backend or email service yet, so the form never claims to send anyth
 
 ## Brand assets
 
-`public/brand/` and `og-image.png` are the official SparkScale logo files, copied unchanged. The favicons (`favicon.ico`, `favicon-96.png`, `favicon-192.png`, `apple-touch-icon.png`, `icon-512.png`) are the official dark mark, re-framed so it fits inside a circle. The icons Google Search uses (`favicon.ico` at 48px, plus 96px and 192px) are multiples of 48px, which Google requires. The preloader animates an exact vector trace of the mark (`AnimatedMark` in `src/components/Logo.jsx`), measured from the original PNG, so the three bars and the star can move separately.
+`public/brand/` holds the official SparkScale logo files, copied unchanged. `og-card.jpg` is the 1200×630 link-preview card for WhatsApp, LinkedIn and Facebook, built around an exact vector trace of the mark (its source is `og-card.html` in the SparkScale Promo folder). The favicons (`favicon.ico`, `favicon-96.png`, `favicon-192.png`, `apple-touch-icon.png`, `icon-512.png`) are the official dark mark, re-framed so it fits inside a circle. The icons Google Search uses (`favicon.ico` at 48px, plus 96px and 192px) are multiples of 48px, which Google requires. The preloader animates an exact vector trace of the mark (`AnimatedMark` in `src/components/Logo.jsx`), measured from the original PNG, so the three bars and the star can move separately.
 
 ## Performance and accessibility notes
 
