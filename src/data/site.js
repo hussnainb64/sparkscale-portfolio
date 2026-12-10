@@ -86,7 +86,7 @@ export const projects = [
       { src: '/projects/jalalpur/history.webp', label: 'History', alt: 'History archive of every bill, including returns and deleted bills, with PDF download' },
       { src: '/projects/jalalpur/maintenance.webp', label: 'Maintenance mode', alt: 'Owner-only maintenance mode dialog that temporarily locks employees out with a custom message' },
     ],
-    liveUrl: '',
+    liveUrl: 'https://www.jalalpurinterior.com/login',
     sourceUrl: '',
   },
   {

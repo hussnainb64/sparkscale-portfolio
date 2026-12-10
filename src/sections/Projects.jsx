@@ -119,7 +119,7 @@ function ProjectRow({ project, index }) {
             <div className="mt-9 flex flex-wrap gap-3">
               {project.liveUrl && (
                 <Button as="a" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Live Demo
+                  Visit Live Site
                 </Button>
               )}
               {project.sourceUrl && (
