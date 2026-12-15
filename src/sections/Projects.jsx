@@ -72,7 +72,7 @@ function ProjectRow({ project, index }) {
       <div className={`min-w-0 lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
         {project.screens?.length ? (
           <ScreenshotStage>
-            <ScreenGallery id={project.id} title={project.title} screens={project.screens} />
+            <ScreenGallery id={project.id} title={project.title} screens={project.screens} size={project.screenSize} />
           </ScreenshotStage>
         ) : (
           <PreviewStage reversed={reversed}>
@@ -150,7 +150,7 @@ function NextProject() {
               <Plus className="h-6 w-6" aria-hidden />
             </span>
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-spark">Project 03 — In the making</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-spark">Project {String(projects.length + 1).padStart(2, '0')} — In the making</p>
               <h3 id="next-title" className="mt-3 font-display text-[clamp(1.8rem,3.6vw,3rem)] font-semibold leading-[1.02]">
                 This space is reserved for <span className="font-serif-i text-[1.08em] text-spark">what&rsquo;s next.</span>
               </h3>

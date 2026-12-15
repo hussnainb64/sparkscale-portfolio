@@ -159,10 +159,9 @@ export default function Navbar({ show }) {
               exit={{ opacity: 0 }}
               className="flex flex-col gap-4 border-t border-line pt-6 text-sm text-mute"
             >
-              <a href={brand.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-bone">
-                WhatsApp — {brand.phoneDisplay}
+              <a href={`mailto:${brand.email}`} className="text-bone">
+                {brand.email}
               </a>
-              <a href={`mailto:${brand.email}`}>{brand.email}</a>
             </motion.div>
           </motion.div>
         )}

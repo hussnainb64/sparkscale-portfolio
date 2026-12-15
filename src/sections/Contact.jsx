@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Mail, MessageCircle } from 'lucide-react'
+import { Check, Mail } from 'lucide-react'
 import { FadeIn, RevealWords, SectionLabel } from '../components/Reveal'
 import Button from '../components/Button'
 import Magnetic from '../components/Magnetic'
@@ -22,23 +22,7 @@ function validate(v) {
 // Collapses runs of blank lines and trims, so pasted text stays tidy.
 const clean = (s) => s.trim().replace(/\n{3,}/g, '\n\n')
 
-/** WhatsApp: structured enquiry using WhatsApp formatting (*bold*, _italic_). */
-function composeWhatsApp(v) {
-  return [
-    `*New Project Enquiry — SparkScale*`,
-    ``,
-    `*Name:* ${v.name.trim()}`,
-    `*Email:* ${v.email.trim()}`,
-    `*Subject:* ${v.subject.trim()}`,
-    ``,
-    `*Message:*`,
-    clean(v.message),
-    ``,
-    `_Sent via the contact form on sparkscale.online_`,
-  ].join('\n')
-}
-
-/** Email: plain-text letter (email clients don't render WhatsApp markup). */
+/** Email: plain-text letter. */
 function composeEmail(v) {
   return [
     `Dear Hussnain,`,
@@ -90,33 +74,28 @@ function Field({ id, label, error, textarea, ...props }) {
 export default function Contact() {
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(null) // 'whatsapp' | 'email'
+  const [sent, setSent] = useState(false)
 
   const set = (k) => (e) => {
     setValues((v) => ({ ...v, [k]: e.target.value }))
     if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }))
   }
 
-  const submit = (channel) => {
+  const submit = () => {
     const e = validate(values)
     setErrors(e)
     if (Object.keys(e).length) {
       document.getElementById(Object.keys(e)[0])?.focus()
       return
     }
-    if (channel === 'whatsapp') {
-      window.open(`${brand.whatsappUrl}?text=${encodeURIComponent(composeWhatsApp(values))}`, '_blank', 'noopener,noreferrer')
-    } else {
-      const subject = `Project Enquiry: ${values.subject.trim()}`
-      window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeEmail(values))}`
-    }
-    setSent(channel)
+    const subject = `Project Enquiry: ${values.subject.trim()}`
+    window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeEmail(values))}`
+    setSent(true)
   }
 
   const details = [
     { k: 'Developer', v: brand.founder },
     { k: 'Brand', v: brand.name },
-    { k: 'WhatsApp', v: brand.phoneDisplay, href: brand.whatsappUrl, external: true },
     { k: 'Email', v: brand.email, href: `mailto:${brand.email}` },
   ]
 
@@ -166,18 +145,16 @@ export default function Contact() {
           <FadeIn delay={0.2} className="mt-10">
             <Magnetic strength={0.2}>
               <a
-                href={brand.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${brand.email}`}
                 data-cursor="accent"
                 className="group inline-flex items-center gap-4 rounded-full border border-line py-2 pl-2 pr-6 transition-colors duration-500 hover:border-spark"
               >
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-spark text-bone transition-transform duration-500 group-hover:rotate-[-12deg]">
-                  <MessageCircle className="h-5 w-5" aria-hidden />
+                  <Mail className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
-                  <span className="block text-sm font-medium">Chat on WhatsApp</span>
-                  <span className="block text-xs text-mute">{brand.phoneDisplay}</span>
+                  <span className="block text-sm font-medium">Email me</span>
+                  <span className="block text-xs text-mute">{brand.email}</span>
                 </span>
               </a>
             </Magnetic>
@@ -189,7 +166,7 @@ export default function Contact() {
             noValidate
             onSubmit={(e) => {
               e.preventDefault()
-              submit('whatsapp')
+              submit()
             }}
             className="rounded-[26px] border border-line bg-ink p-6 sm:p-10"
             aria-describedby="form-note"
@@ -223,18 +200,11 @@ export default function Contact() {
             </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button type="submit">Send via WhatsApp</Button>
-              <button
-                type="button"
-                onClick={() => submit('email')}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm text-mute transition-colors hover:text-bone"
-              >
-                <Mail className="h-4 w-4" aria-hidden /> or send by email
-              </button>
+              <Button type="submit">Send by Email</Button>
             </div>
 
             <p id="form-note" className="mt-6 text-xs leading-relaxed text-mute/80">
-              This form doesn&rsquo;t store or send anything by itself — it opens WhatsApp (or your email app) with your message
+              This form doesn&rsquo;t store or send anything by itself — it opens your email app with your message
               pre-filled, so you can review it and press send.
             </p>
 
@@ -248,9 +218,7 @@ export default function Contact() {
                   className="mt-5 flex items-start gap-2 rounded-xl border border-line bg-ink-2 p-4 text-sm text-bone"
                 >
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-spark" aria-hidden />
-                  {sent === 'whatsapp'
-                    ? 'WhatsApp opened with your message. Press send there to deliver it.'
-                    : 'Your email app opened with the message drafted. Press send there to deliver it.'}
+                  Your email app opened with the message drafted. Press send there to deliver it.
                 </motion.p>
               )}
             </AnimatePresence>

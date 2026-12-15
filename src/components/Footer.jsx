@@ -41,11 +41,6 @@ export default function Footer() {
             <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">Get in touch</h2>
             <ul className="mt-5 space-y-2.5 text-sm">
               <li>
-                <a href={brand.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-bone/80 transition-colors hover:text-spark">
-                  WhatsApp — {brand.phoneDisplay}
-                </a>
-              </li>
-              <li>
                 <a href={`mailto:${brand.email}`} className="text-bone/80 transition-colors hover:text-spark">
                   {brand.email}
                 </a>

@@ -6,9 +6,6 @@ export const brand = {
   founder: 'Hussnain Ali',
   tagline: 'Building Digital Experiences That Scale.',
   email: 'sparkscale75@gmail.com',
-  phoneDisplay: '+92 371 4129991',
-  whatsappNumber: '923714129991',
-  whatsappUrl: 'https://wa.me/923714129991',
   // Add real URLs here when they exist; empty values are hidden everywhere.
   socials: {
     linkedin: '',
@@ -90,8 +87,42 @@ export const projects = [
     sourceUrl: '',
   },
   {
-    id: 'lexify',
+    id: 'sparkscale-ims',
     number: '02',
+    title: 'SparkScale IMS',
+    category: 'Manufacturing Inventory Software',
+    description:
+      'Desktop inventory and production software for manufacturers. It runs fully offline on the office network, with no internet needed, and can also be used online. Owners, administrators and employees each sign in to their own role, and the server enforces what each role can see and do.',
+    tech: ['Electron', 'React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
+    features: [
+      'Works offline or online',
+      'Owner, admin and employee roles',
+      'Stock ledger and warehouses',
+      'Purchasing and goods receipts',
+      'Bills of materials and production',
+      'Quality inspections',
+      'Excel and PDF reports',
+      'Backups and audit log',
+    ],
+    // Full 1280x800 app window. Server address, sign-in details and backup checksums are blurred.
+    screenSize: [1280, 800],
+    screens: [
+      { src: '/projects/sparkscale/dashboard.webp', label: 'Dashboard', alt: 'SparkScale IMS dashboard with products, warehouses, low-stock, inventory value, purchase and production figures' },
+      { src: '/projects/sparkscale/products.webp', label: 'Products', alt: 'Products list with type, available stock, minimum level, stock status, average cost and stock value' },
+      { src: '/projects/sparkscale/stock.webp', label: 'Stock balances', alt: 'Stock balances per product and warehouse, with on-hand, reserved and available quantities' },
+      { src: '/projects/sparkscale/reports.webp', label: 'Reports', alt: 'Reports overview covering inventory, purchasing, manufacturing and quality' },
+      { src: '/projects/sparkscale/valuation.webp', label: 'Inventory valuation', alt: 'Inventory valuation report with filters and Excel and PDF export' },
+      { src: '/projects/sparkscale/users.webp', label: 'Users & roles', alt: 'Users screen listing accounts with roles such as Owner/Admin, managers and Employee' },
+      { src: '/projects/sparkscale/backups.webp', label: 'Backups', alt: 'Backups screen with backup history and safe restore instructions' },
+      { src: '/projects/sparkscale/signin.webp', label: 'Sign in', alt: 'SparkScale IMS sign-in screen showing an encrypted connection to the office server' },
+      { src: '/projects/sparkscale/server-setup.webp', label: 'Server setup', alt: 'First-run setup that connects the desktop app to the office server with its certificate' },
+    ],
+    liveUrl: '',
+    sourceUrl: '',
+  },
+  {
+    id: 'lexify',
+    number: '03',
     title: 'Lexify',
     category: 'LegalTech Web Application',
     description:

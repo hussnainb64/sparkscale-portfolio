@@ -40,7 +40,7 @@ That build adds canonical/`og:url` tags, absolute Open Graph image URLs, `sitema
 
 ## Contact form
 
-There is no backend or email service yet, so the form never claims to send anything by itself. It checks the input, then opens WhatsApp (`wa.me/923714129991`) or the visitor's email app with the message already filled in. To switch to a real backend later, replace `submit()` in `src/sections/Contact.jsx`.
+There is no backend or email service yet, so the form never claims to send anything by itself. It checks the input, then opens the visitor's email app with the message already filled in. Email is the only contact channel on the site. To switch to a real backend later, replace `submit()` in `src/sections/Contact.jsx`.
 
 ## Brand assets
 

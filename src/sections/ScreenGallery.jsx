@@ -7,7 +7,8 @@ const INTERVAL = 4500
  * Real product screenshots in a browser frame, with tabs to switch views.
  * Cycles on its own while visible; pauses on hover/focus and under reduced motion.
  */
-export default function ScreenGallery({ id, title, screens }) {
+export default function ScreenGallery({ id, title, screens, size = [1096, 569] }) {
+  const [w, h] = size
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const root = useRef(null)
@@ -62,15 +63,16 @@ export default function ScreenGallery({ id, title, screens }) {
           id={`${id}-panel`}
           role="tabpanel"
           aria-label={screens[active].label}
-          className="relative aspect-[1096/569] bg-[#f6f6f4]"
+          className="relative bg-[#f6f6f4]"
+          style={{ aspectRatio: `${w} / ${h}` }}
         >
           {screens.map((s, i) => (
             <img
               key={s.src}
               src={s.src}
               alt={s.alt}
-              width={1096}
-              height={569}
+              width={w}
+              height={h}
               loading="lazy"
               decoding="async"
               aria-hidden={i !== active}
