@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { brand, navLinks } from '../data/site'
 import { lockScroll, scrollToId } from '../lib/scroll'
 import { LogoMark } from './Logo'
+import EmailLink from './EmailLink'
 import Button from './Button'
 
 export default function Navbar({ show }) {
@@ -159,9 +160,7 @@ export default function Navbar({ show }) {
               exit={{ opacity: 0 }}
               className="flex flex-col gap-4 border-t border-line pt-6 text-sm text-mute"
             >
-              <a href={`mailto:${brand.email}`} className="text-bone">
-                {brand.email}
-              </a>
+              <EmailLink className="text-bone">{brand.email}</EmailLink>
             </motion.div>
           </motion.div>
         )}

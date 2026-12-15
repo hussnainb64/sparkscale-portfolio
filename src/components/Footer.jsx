@@ -2,6 +2,7 @@ import { ArrowUp } from 'lucide-react'
 import { brand, navLinks } from '../data/site'
 import { scrollToId } from '../lib/scroll'
 import { LogoMark } from './Logo'
+import EmailLink from './EmailLink'
 import Magnetic from './Magnetic'
 
 export default function Footer() {
@@ -41,9 +42,7 @@ export default function Footer() {
             <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">Get in touch</h2>
             <ul className="mt-5 space-y-2.5 text-sm">
               <li>
-                <a href={`mailto:${brand.email}`} className="text-bone/80 transition-colors hover:text-spark">
-                  {brand.email}
-                </a>
+                <EmailLink className="text-bone/80 transition-colors hover:text-spark">{brand.email}</EmailLink>
               </li>
               {socials.map(([name, url]) => (
                 <li key={name}>

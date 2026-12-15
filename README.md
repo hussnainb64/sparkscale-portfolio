@@ -40,7 +40,7 @@ That build adds canonical/`og:url` tags, absolute Open Graph image URLs, `sitema
 
 ## Contact form
 
-There is no backend or email service yet, so the form never claims to send anything by itself. It checks the input, then opens the visitor's email app with the message already filled in. Email is the only contact channel on the site. To switch to a real backend later, replace `submit()` in `src/sections/Contact.jsx`.
+There is no backend or email service yet, so the form never claims to send anything by itself. It checks the input, then opens a new email to the SparkScale Gmail with the message already filled in: Gmail's compose window in a new tab on computers (sent from the visitor's own Gmail account), or the email app on phones. Every email link on the page (contact section, footer, mobile menu) does the same and carries over whatever the visitor has typed in the form. The logic is in `src/lib/email.js` and `src/components/EmailLink.jsx`. Email is the only contact channel on the site. To switch to a real backend later, replace `submit()` in `src/sections/Contact.jsx`.
 
 ## Brand assets
 

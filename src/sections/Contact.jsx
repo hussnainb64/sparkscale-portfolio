@@ -4,7 +4,9 @@ import { Check, Mail } from 'lucide-react'
 import { FadeIn, RevealWords, SectionLabel } from '../components/Reveal'
 import Button from '../components/Button'
 import Magnetic from '../components/Magnetic'
+import EmailLink from '../components/EmailLink'
 import { brand } from '../data/site'
+import { openEmail, setDraft } from '../lib/email'
 
 const empty = { name: '', email: '', subject: '', message: '' }
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
@@ -17,25 +19,6 @@ function validate(v) {
   if (!v.subject.trim()) e.subject = 'Please add a subject.'
   if (v.message.trim().length < 10) e.message = 'Tell me a little more (at least 10 characters).'
   return e
-}
-
-// Collapses runs of blank lines and trims, so pasted text stays tidy.
-const clean = (s) => s.trim().replace(/\n{3,}/g, '\n\n')
-
-/** Email: plain-text letter. */
-function composeEmail(v) {
-  return [
-    `Dear Hussnain,`,
-    ``,
-    clean(v.message),
-    ``,
-    `Kind regards,`,
-    v.name.trim(),
-    v.email.trim(),
-    ``,
-    `—`,
-    `Sent via the contact form on sparkscale.online`,
-  ].join('\n')
 }
 
 function Field({ id, label, error, textarea, ...props }) {
@@ -74,10 +57,12 @@ function Field({ id, label, error, textarea, ...props }) {
 export default function Contact() {
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  const [sent, setSent] = useState(null) // 'gmail' | 'app'
 
   const set = (k) => (e) => {
     setValues((v) => ({ ...v, [k]: e.target.value }))
+    // Every email link on the page fills in what has been typed so far.
+    setDraft({ [k]: e.target.value })
     if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }))
   }
 
@@ -88,15 +73,13 @@ export default function Contact() {
       document.getElementById(Object.keys(e)[0])?.focus()
       return
     }
-    const subject = `Project Enquiry: ${values.subject.trim()}`
-    window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeEmail(values))}`
-    setSent(true)
+    setSent(openEmail(values))
   }
 
   const details = [
     { k: 'Developer', v: brand.founder },
     { k: 'Brand', v: brand.name },
-    { k: 'Email', v: brand.email, href: `mailto:${brand.email}` },
+    { k: 'Email', v: brand.email, email: true },
   ]
 
   return (
@@ -125,14 +108,10 @@ export default function Contact() {
                 <div key={d.k} className="flex items-center justify-between gap-6 border-b border-line py-4">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">{d.k}</dt>
                   <dd className="text-right text-bone">
-                    {d.href ? (
-                      <a
-                        href={d.href}
-                        {...(d.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="break-all underline decoration-white/20 underline-offset-4 transition-colors hover:text-spark hover:decoration-spark"
-                      >
+                    {d.email ? (
+                      <EmailLink className="break-all underline decoration-white/20 underline-offset-4 transition-colors hover:text-spark hover:decoration-spark">
                         {d.v}
-                      </a>
+                      </EmailLink>
                     ) : (
                       d.v
                     )}
@@ -144,8 +123,7 @@ export default function Contact() {
 
           <FadeIn delay={0.2} className="mt-10">
             <Magnetic strength={0.2}>
-              <a
-                href={`mailto:${brand.email}`}
+              <EmailLink
                 data-cursor="accent"
                 className="group inline-flex items-center gap-4 rounded-full border border-line py-2 pl-2 pr-6 transition-colors duration-500 hover:border-spark"
               >
@@ -156,7 +134,7 @@ export default function Contact() {
                   <span className="block text-sm font-medium">Email me</span>
                   <span className="block text-xs text-mute">{brand.email}</span>
                 </span>
-              </a>
+              </EmailLink>
             </Magnetic>
           </FadeIn>
         </div>
@@ -200,11 +178,11 @@ export default function Contact() {
             </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button type="submit">Send by Email</Button>
+              <Button type="submit">Send with Gmail</Button>
             </div>
 
             <p id="form-note" className="mt-6 text-xs leading-relaxed text-mute/80">
-              This form doesn&rsquo;t store or send anything by itself — it opens your email app with your message
+              This form doesn&rsquo;t store or send anything by itself — it opens Gmail (or the email app on your phone) with your message
               pre-filled, so you can review it and press send.
             </p>
 
@@ -218,7 +196,9 @@ export default function Contact() {
                   className="mt-5 flex items-start gap-2 rounded-xl border border-line bg-ink-2 p-4 text-sm text-bone"
                 >
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-spark" aria-hidden />
-                  Your email app opened with the message drafted. Press send there to deliver it.
+                  {sent === 'gmail'
+                    ? 'Gmail opened in a new tab with your message filled in. Press Send there to deliver it.'
+                    : 'Your email app opened with your message filled in. Press Send there to deliver it.'}
                 </motion.p>
               )}
             </AnimatePresence>
