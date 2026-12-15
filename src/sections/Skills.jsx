@@ -17,8 +17,12 @@ import {
   siElectron,
   siPostgresql,
   siZod,
+  siMongoose,
+  siJsonwebtokens,
+  siLeaflet,
+  siAxios,
 } from 'simple-icons'
-import { Network } from 'lucide-react'
+import { Bot, FileText, Network } from 'lucide-react'
 import { FadeIn, RevealWords, SectionLabel } from '../components/Reveal'
 import { technologies } from '../data/site'
 import { useReducedMotion } from '../hooks/useMedia'
@@ -42,10 +46,18 @@ const icons = {
   siElectron,
   siPostgresql,
   siZod,
+  siMongoose,
+  siJsonwebtokens,
+  siLeaflet,
+  siAxios,
 }
 
+// Generic icons for tools without a brand icon.
+const lucide = { rest: Network, ai: Bot, pdf: FileText }
+
 function TechIcon({ icon, className = 'h-6 w-6' }) {
-  if (icon === 'rest') return <Network className={className} strokeWidth={1.5} aria-hidden />
+  const Generic = lucide[icon]
+  if (Generic) return <Generic className={className} strokeWidth={1.5} aria-hidden />
   const si = icons[icon]
   if (!si) return null
   return (
