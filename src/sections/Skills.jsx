@@ -14,13 +14,16 @@ import {
   siGit,
   siGithub,
   siThreedotjs,
+  siElectron,
+  siPostgresql,
+  siZod,
 } from 'simple-icons'
 import { Network } from 'lucide-react'
 import { FadeIn, RevealWords, SectionLabel } from '../components/Reveal'
 import { technologies } from '../data/site'
 import { useReducedMotion } from '../hooks/useMedia'
 
-// Named imports keep the bundle to these 14 icons only.
+// Named imports keep the bundle to these icons only.
 const icons = {
   siReact,
   siJavascript,
@@ -36,6 +39,9 @@ const icons = {
   siGit,
   siGithub,
   siThreedotjs,
+  siElectron,
+  siPostgresql,
+  siZod,
 }
 
 function TechIcon({ icon, className = 'h-6 w-6' }) {
