@@ -1,6 +1,19 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+
+/**
+ * React Three Fiber copies a `uniforms` prop into the material, so writing to the original
+ * object every frame would never reach the GPU. Use this as the material's ref instead:
+ * it hands the material our own object, so per-frame updates take effect.
+ */
+export const useUniformsRef = (uniforms) =>
+  useCallback(
+    (material) => {
+      if (material) material.uniforms = uniforms
+    },
+    [uniforms],
+  )
 
 export const AURORA = { violet: '#9b85ff', azure: '#5aa8ff', mint: '#43e6b5', rose: '#ff6aa8', gold: '#ffd9a0' }
 
@@ -60,13 +73,12 @@ const fresnelFrag = /* glsl */ `
   }
 `
 function FresnelGlass({ tint, opacity }) {
-  const ref = useRef()
   const uniforms = useMemo(() => ({ uTint: { value: new THREE.Color(tint) }, uTime: { value: 0 }, uOpacity: { value: opacity } }), [tint, opacity])
+  const ref = useUniformsRef(uniforms)
   useFrame((s) => (uniforms.uTime.value = s.clock.elapsedTime))
   return (
     <shaderMaterial
       ref={ref}
-      uniforms={uniforms}
       vertexShader={fresnelVert}
       fragmentShader={fresnelFrag}
       transparent
@@ -151,6 +163,7 @@ export function Filaments({ count = 120, inner = 1.2, outer = [4, 9], segments =
   useEffect(() => () => geometry.dispose(), [geometry])
 
   const uniforms = useMemo(() => ({ uTime: { value: 0 }, uColor: { value: new THREE.Color(color) }, uBurst: { value: 1 } }), [color])
+  const matRef = useUniformsRef(uniforms)
   useFrame((s) => {
     uniforms.uTime.value = s.clock.elapsedTime
     if (burstRef) uniforms.uBurst.value = burstRef.current
@@ -158,7 +171,7 @@ export function Filaments({ count = 120, inner = 1.2, outer = [4, 9], segments =
   return (
     <lineSegments geometry={geometry} {...rest}>
       <shaderMaterial
-        uniforms={uniforms}
+        ref={matRef}
         transparent
         depthWrite={false}
         blending={THREE.AdditiveBlending}
@@ -203,11 +216,12 @@ export function Dust({ count = 2400, box = 40, size = 26 }) {
   }, [count, box])
   useEffect(() => () => geometry.dispose(), [geometry])
   const uniforms = useMemo(() => ({ uTime: { value: 0 }, uBox: { value: box }, uSize: { value: size } }), [box, size])
+  const matRef = useUniformsRef(uniforms)
   useFrame((s) => (uniforms.uTime.value = s.clock.elapsedTime))
   return (
     <points geometry={geometry} frustumCulled={false}>
       <shaderMaterial
-        uniforms={uniforms}
+        ref={matRef}
         transparent
         depthWrite={false}
         vertexColors

@@ -56,7 +56,7 @@ The whole page sits in front of one continuous WebGL world (`src/world/`). Every
 | About | **The Engine**: a reactor chamber with canopy rings, cables and a particle portal | `stations/Chamber.jsx` |
 | Services | **Capabilities**: six glass slabs on an arc that turns as you scroll | `stations/Monoliths.jsx` |
 | Projects | **Selected Works**: each project's real screenshots on floating panels; the page's screen tabs drive them | `stations/Screens.jsx` |
-| Skills | **The Stack**: a curved LED dot-matrix wall that shows the technology you point at | `stations/LedWall.jsx` |
+| Skills | **The Stack**: a curved glass display that shows the technology you point at | `stations/TechWall.jsx` |
 | Philosophy | **Principles**: three glass pillars (the logo's bars) that ignite one per principle | `stations/Pillars.jsx` |
 | Contact | Back to the Origin | `stations/Origin.jsx` |
 

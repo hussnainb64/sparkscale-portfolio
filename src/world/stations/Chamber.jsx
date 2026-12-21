@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { MeshReflectorMaterial } from '@react-three/drei'
 import * as THREE from 'three'
-import { AURORA, LightCone } from '../materials'
+import { AURORA, LightCone, useUniformsRef } from '../materials'
 import { journey } from '../journey'
 
 /*
@@ -27,6 +27,7 @@ function Portal({ count }) {
   }, [count])
   useEffect(() => () => geometry.dispose(), [geometry])
   const uniforms = useMemo(() => ({ uTime: { value: 0 }, uSpin: { value: 0 } }), [])
+  const matRef = useUniformsRef(uniforms)
   const spin = useRef(0)
   useFrame((s, dt) => {
     uniforms.uTime.value = s.clock.elapsedTime
@@ -36,7 +37,7 @@ function Portal({ count }) {
   return (
     <points geometry={geometry} frustumCulled={false}>
       <shaderMaterial
-        uniforms={uniforms}
+        ref={matRef}
         transparent
         depthWrite={false}
         blending={THREE.AdditiveBlending}

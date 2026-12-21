@@ -12,7 +12,7 @@ import Origin from './stations/Origin'
 import Chamber from './stations/Chamber'
 import Monoliths from './stations/Monoliths'
 import Screens, { CLUSTER, SHOWCASE } from './stations/Screens'
-import LedWall from './stations/LedWall'
+import TechWall from './stations/TechWall'
 import Pillars from './stations/Pillars'
 import { STEP_DOWN, detectTier } from './tier'
 
@@ -344,7 +344,7 @@ export default function World({ mobile }) {
         <Screens quality={quality} mobile={mobile} position={P.projects} />
       </Station>
       <Station index={4}>
-        <LedWall mobile={mobile} position={P.skills} />
+        <TechWall mobile={mobile} position={P.skills} />
       </Station>
       <Station index={5}>
         <Pillars quality={quality} mirror={mirror} position={P.philosophy} />
