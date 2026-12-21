@@ -54,11 +54,12 @@ export default function Hero({ ready }) {
               <span className="absolute inset-0 animate-[ping-soft_2.4s_ease-out_infinite] rounded-full bg-pearl" />
               <span className="relative inline-block h-2 w-2 rounded-full bg-pearl" />
             </span>
-            Independent Software Developer &amp; Digital Creator
+            {/* Non-breaking spaces keep each role on one line when the tagline wraps */}
+            Independent Software&nbsp;Developer · AI&nbsp;Engineer · Digital&nbsp;Creator
           </motion.p>
           <motion.p {...fade(1)} className="text-[15px] leading-relaxed text-bone/75 sm:text-base">
-            I&rsquo;m <span className="text-bone">Hussnain Ali</span>, the developer behind SparkScale. I build modern websites, intelligent
-            web applications, and scalable digital solutions that help businesses grow.
+            I&rsquo;m <span className="text-bone">Hussnain Ali</span>, the software developer and AI engineer behind SparkScale. I build modern
+            websites, intelligent web applications, AI‑powered products and scalable digital solutions that help businesses grow.
           </motion.p>
           <motion.div {...fade(1.1)} className="mt-8 flex flex-wrap items-center gap-3">
             <Button as="a" href="#projects" onClick={go('projects')}>

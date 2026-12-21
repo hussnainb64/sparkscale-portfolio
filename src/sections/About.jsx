@@ -21,7 +21,7 @@ export default function About() {
           <FadeIn>
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-glow">The founder</p>
             <p className="mt-4 font-display text-2xl font-medium leading-snug text-bone sm:text-3xl">
-              Hussnain Ali is a software developer and the founder of SparkScale.
+              Hussnain Ali is a software developer, AI engineer and the founder of SparkScale.
             </p>
             <p className="mt-5 max-w-md leading-relaxed text-bone/70">
               I&rsquo;m passionate about transforming complex ideas into practical digital products. From business management

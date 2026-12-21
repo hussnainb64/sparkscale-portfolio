@@ -25,6 +25,7 @@ export const navLinks = [
 export const aboutPoints = [
   { title: 'Software Engineering', text: 'A foundation in software engineering principles — structure, maintainability and sound architecture.' },
   { title: 'Full-Stack Development', text: 'Interfaces, APIs and databases built end to end, so every layer fits together.' },
+  { title: 'AI Engineering', text: 'Designing and building AI-powered features (intelligent assistants, LLM integrations and automation) that solve real problems.' },
   { title: 'Problem-Solving Mindset', text: 'Breaking complex requirements into clear, workable solutions.' },
   { title: 'Business-Focused', text: 'Software shaped around how a business actually operates and grows.' },
   { title: 'Continuous Learning', text: 'Always refining skills and adopting better tools and practices.' },
@@ -53,8 +54,8 @@ export const services = [
   },
   {
     icon: 'Sparkles',
-    title: 'AI Integration',
-    items: ['AI-powered features', 'Intelligent assistants', 'API integrations', 'Workflow automation'],
+    title: 'AI Engineering & Integration',
+    items: ['AI-powered features', 'Intelligent assistants', 'LLM and API integrations', 'Workflow automation'],
   },
   {
     icon: 'Rocket',
