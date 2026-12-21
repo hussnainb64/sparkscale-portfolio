@@ -54,8 +54,8 @@ export default function Hero({ ready }) {
               <span className="absolute inset-0 animate-[ping-soft_2.4s_ease-out_infinite] rounded-full bg-pearl" />
               <span className="relative inline-block h-2 w-2 rounded-full bg-pearl" />
             </span>
-            {/* Non-breaking spaces keep each role on one line when the tagline wraps */}
-            Independent Software&nbsp;Developer · AI&nbsp;Engineer · Digital&nbsp;Creator
+            {/* Non-breaking spaces keep each role whole and each dot with the role before it, so a wrapped line never starts with a dot */}
+            Independent Software&nbsp;Developer&nbsp;· AI&nbsp;Engineer&nbsp;· Digital&nbsp;Creator
           </motion.p>
           <motion.p {...fade(1)} className="text-[15px] leading-relaxed text-bone/75 sm:text-base">
             I&rsquo;m <span className="text-bone">Hussnain Ali</span>, the software developer and AI engineer behind SparkScale. I build modern
