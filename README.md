@@ -52,7 +52,7 @@ The whole page sits in front of one continuous WebGL world (`src/world/`). Every
 
 | Section | Station | File |
 |---|---|---|
-| Home | **Origin**: the SparkScale mark (chrome bars, red star) inside an iridescent ring, with light filaments | `stations/Origin.jsx` |
+| Home | **Origin**: the SparkScale mark (silver bars, red star) inside a polished gold ring, with light filaments | `stations/Origin.jsx` |
 | About | **The Engine**: a reactor chamber with canopy rings, cables and a particle portal | `stations/Chamber.jsx` |
 | Services | **Capabilities**: six glass slabs on an arc that turns as you scroll | `stations/Monoliths.jsx` |
 | Projects | **Selected Works**: each project's real screenshots on floating panels; the page's screen tabs drive them | `stations/Screens.jsx` |
@@ -90,7 +90,7 @@ The world is a separate lazy chunk. Before the first frame, it builds the studio
 ## Design system
 
 - **Type:** Space Grotesk for headings (`.heading` for large headings with balanced wrapping, `.font-display` elsewhere), Inter for text, JetBrains Mono for small HUD labels. Accent words use `.text-gradient`.
-- **Colours:** tokens in `src/index.css`. The logo keeps its silver and red. The aurora colours (`rose`, `violet`, `azure`, `mint`) light everything else, and the 3D world uses the same palette (`AURORA` in `materials.jsx`).
+- **Colours:** black, white, red and gold. Tokens are in `src/index.css`: warm blacks (`ink`), warm white (`bone`), `ember` (red), `gold`, `champagne` (light gold) and `pearl` (warm white glint). The logo keeps its own silver and red. The 3D world uses the same palette (`PALETTE` in `src/world/materials.jsx`); `.bg-flare` is the red-into-gold brand gradient and `.text-gradient` the gold heading accent.
 - **HUD details:** `.bracket` (corner brackets), `SectionLabel`, the journey rail and the station read-out (`JourneyHud.jsx`).
 - **Headline accents:** give a `RevealWords` part `accent: true` to paint its words with the brand gradient.
 

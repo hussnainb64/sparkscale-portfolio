@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { MeshReflectorMaterial } from '@react-three/drei'
 import * as THREE from 'three'
-import { AURORA, LightCone, useUniformsRef } from '../materials'
+import { PALETTE, LightCone, useUniformsRef } from '../materials'
 import { journey } from '../journey'
 
 /*
@@ -60,7 +60,7 @@ function Portal({ count }) {
           void main() {
             float d = length(gl_PointCoord - 0.5);
             float a = smoothstep(0.5, 0.0, d) * vA;
-            vec3 col = mix(vec3(0.55, 0.7, 1.0), vec3(1.0), vHot) * 1.25;
+            vec3 col = mix(vec3(1.0, 0.72, 0.36), vec3(1.0, 0.96, 0.88), vHot) * 1.25;
             gl_FragColor = vec4(col * a, 1.0);
           }`}
       />
@@ -111,7 +111,7 @@ function Canopy() {
       ))}
       <mesh position={[0, 6.1, 0]}>
         <cylinderGeometry args={[4.6, 4.6, 0.25, 64]} />
-        <meshStandardMaterial color="#1a1d28" metalness={0.9} roughness={0.35} />
+        <meshStandardMaterial color="#1d1a17" metalness={0.9} roughness={0.35} />
       </mesh>
       {struts.map((a, i) => (
         <mesh key={i} position={[Math.cos(a) * 3.8, 2.6, Math.sin(a) * 3.8]}>
@@ -134,7 +134,7 @@ function Monoliths() {
   ].map(([x, y, z, w, h, d], i) => (
     <mesh key={i} position={[x, y, z]}>
       <boxGeometry args={[w, h, d]} />
-      <meshStandardMaterial color="#10131c" metalness={0.7} roughness={0.4} />
+      <meshStandardMaterial color="#14110e" metalness={0.7} roughness={0.4} />
     </mesh>
   ))
 }
@@ -147,7 +147,7 @@ export default function Chamber({ mirror, mobile, position }) {
         <Portal count={mobile ? 2500 : 7000} />
       </group>
       <Monoliths />
-      <LightCone color={AURORA.mint} intensity={0.25} radius={3} height={14} position={[-7, 6, -2]} rotation={[0, 0, 0.5]} />
+      <LightCone color={PALETTE.pearl} intensity={0.25} radius={3} height={14} position={[-7, 6, -2]} rotation={[0, 0, 0.5]} />
       {/* Floor: real reflections on capable devices, a dark metal plane elsewhere. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.6, 0]}>
         <circleGeometry args={[140, 64]} />
@@ -161,11 +161,11 @@ export default function Chamber({ mirror, mobile, position }) {
             depthScale={1.1}
             minDepthThreshold={0.4}
             maxDepthThreshold={1.4}
-            color="#0d1016"
+            color="#100e0c"
             metalness={0.6}
           />
         ) : (
-          <meshStandardMaterial color="#0b0d13" metalness={0.8} roughness={0.35} />
+          <meshStandardMaterial color="#0e0c0a" metalness={0.8} roughness={0.35} />
         )}
       </mesh>
     </group>

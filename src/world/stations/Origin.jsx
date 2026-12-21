@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { RoundedBox, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
 import { useStarGeometry, LOGO_BAR, LOGO_STAR } from '../../three/shared'
-import { AURORA, Filaments, Glass, LightCone } from '../materials'
+import { PALETTE, Filaments, Glass, LightCone } from '../materials'
 import { journey } from '../journey'
 import { markHeroReady } from '../../lib/ready'
 
@@ -77,17 +77,8 @@ function Ring({ quality, introRef }) {
       <mesh>
         <torusGeometry args={[2.55, 0.34, quality === 'high' ? 64 : 32, quality === 'high' ? 160 : 96]} />
         {quality === 'high' ? (
-          // Iridescent chrome: a thin film over polished metal catches every colour of the studio.
-          <meshPhysicalMaterial
-            color="#e6e9ff"
-            metalness={1}
-            roughness={0.1}
-            iridescence={1}
-            iridescenceIOR={1.7}
-            iridescenceThicknessMinimum={200}
-            iridescenceThicknessMaximum={900}
-            envMapIntensity={1.8}
-          />
+          // Polished gold around the mark.
+          <meshPhysicalMaterial color="#e8c27a" metalness={1} roughness={0.12} clearcoat={0.6} clearcoatRoughness={0.1} envMapIntensity={1.7} />
         ) : (
           <Glass quality={quality} />
         )}
@@ -95,14 +86,14 @@ function Ring({ quality, introRef }) {
       {/* Thin rim of light riding inside the glass */}
       <mesh ref={rim}>
         <torusGeometry args={[2.22, 0.012, 8, 220, Math.PI * 1.25]} />
-        <meshBasicMaterial color={AURORA.azure} toneMapped={false} />
+        <meshBasicMaterial color={PALETTE.champagne} toneMapped={false} />
       </mesh>
     </group>
   )
 }
 
 /** Soft disc of coloured light behind the composition. */
-function Halo({ color = AURORA.violet, size = 12, position = [0, 0, -3] }) {
+function Halo({ color = PALETTE.gold, size = 12, position = [0, 0, -3], opacity = 1 }) {
   const map = useMemo(() => {
     const c = document.createElement('canvas')
     c.width = c.height = 256
@@ -118,7 +109,7 @@ function Halo({ color = AURORA.violet, size = 12, position = [0, 0, -3] }) {
   return (
     <mesh position={position}>
       <planeGeometry args={[size, size]} />
-      <meshBasicMaterial map={map} color={color} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      <meshBasicMaterial map={map} color={color} opacity={opacity} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
     </mesh>
   )
 }
@@ -136,14 +127,14 @@ export default function Origin({ quality = 'high', mobile, signalReady = false, 
   })
   return (
     <group position={position} rotation={rotation}>
-      <Halo color={AURORA.violet} size={13} position={[0, 0, -4]} />
-      <Halo color={AURORA.mint} size={9} position={[3.5, -2.5, -5]} />
+      <Halo color={PALETTE.gold} size={11} position={[0, 0, -4]} opacity={0.55} />
+      <Halo color={PALETTE.ember} size={9} position={[3.5, -2.5, -5]} />
       <Ring quality={quality} introRef={introRef} />
       <Mark quality={quality} introRef={introRef} />
       <Filaments count={mobile ? 36 : 80} burstRef={burst} outer={[3.6, 6.2]} inner={2.9} />
-      <LightCone color={AURORA.mint} intensity={0.35} radius={3} height={12} position={[-3, 5.5, -2]} rotation={[0, 0, 0.35]} />
-      <LightCone color={AURORA.violet} intensity={0.3} radius={2.6} height={12} position={[4, 6, -3]} rotation={[0, 0, -0.4]} />
-      <Sparkles count={mobile ? 30 : 70} scale={[10, 7, 5]} size={2.5} speed={0.25} color={AURORA.gold} opacity={0.8} />
+      <LightCone color={PALETTE.pearl} intensity={0.35} radius={3} height={12} position={[-3, 5.5, -2]} rotation={[0, 0, 0.35]} />
+      <LightCone color={PALETTE.gold} intensity={0.3} radius={2.6} height={12} position={[4, 6, -3]} rotation={[0, 0, -0.4]} />
+      <Sparkles count={mobile ? 30 : 70} scale={[10, 7, 5]} size={2.5} speed={0.25} color={PALETTE.spark} opacity={0.8} />
     </group>
   )
 }

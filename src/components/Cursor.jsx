@@ -40,8 +40,8 @@ export default function Cursor() {
       dot.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`
       const s = hover ? 1.9 : 1
       ring.current.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%) scale(${s})`
-      ring.current.style.borderColor = accent ? '#b4a6ff' : hover ? 'rgba(243,244,248,0.9)' : 'rgba(243,244,248,0.45)'
-      ring.current.style.backgroundColor = accent ? 'rgba(155,133,255,0.16)' : 'transparent'
+      ring.current.style.borderColor = accent ? '#e6bf73' : hover ? 'rgba(243,244,248,0.9)' : 'rgba(243,244,248,0.45)'
+      ring.current.style.backgroundColor = accent ? 'rgba(212,168,87,0.16)' : 'transparent'
       raf = requestAnimationFrame(loop)
     }
     window.addEventListener('pointermove', onMove, { passive: true })

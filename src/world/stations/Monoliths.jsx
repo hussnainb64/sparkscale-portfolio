@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { RoundedBox, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
 import { services } from '../../data/site'
-import { AURORA, Glass, makeTextTexture } from '../materials'
+import { PALETTE, Glass, makeTextTexture } from '../materials'
 import { journey } from '../journey'
 
 /*
@@ -13,7 +13,7 @@ import { journey } from '../journey'
  */
 const R = 6.5
 const GAP = 0.62
-const tints = [AURORA.violet, AURORA.azure, AURORA.mint, AURORA.rose, AURORA.violet, AURORA.azure]
+const tints = [PALETTE.gold, PALETTE.champagne, PALETTE.pearl, PALETTE.ember, PALETTE.gold, PALETTE.champagne]
 
 function wrap(ctx, text, x, y, maxW, lh) {
   const words = text.split(' ')
@@ -104,7 +104,7 @@ export default function Monoliths({ quality, mobile, position }) {
           <Slab key={s.title} service={s} index={i} quality={quality} stateRef={stateRef} />
         ))}
       </group>
-      <Sparkles count={mobile ? 30 : 80} scale={[14, 7, 8]} size={3} speed={0.3} color={AURORA.violet} />
+      <Sparkles count={mobile ? 30 : 80} scale={[14, 7, 8]} size={3} speed={0.3} color={PALETTE.gold} />
     </group>
   )
 }

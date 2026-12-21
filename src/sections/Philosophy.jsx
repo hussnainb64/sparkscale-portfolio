@@ -49,7 +49,7 @@ export default function Philosophy() {
         <div aria-hidden className="hidden gap-3 pin:flex">
           {philosophy.map((x, i) => (
             <span key={x.number} className="h-px w-24 bg-white/15">
-              <span className={`block h-full origin-left bg-aurora transition-transform duration-700 ${i <= active ? 'scale-x-100' : 'scale-x-0'}`} />
+              <span className={`block h-full origin-left bg-flare transition-transform duration-700 ${i <= active ? 'scale-x-100' : 'scale-x-0'}`} />
             </span>
           ))}
         </div>

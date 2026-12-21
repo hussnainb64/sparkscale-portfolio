@@ -91,7 +91,7 @@ function NextProject() {
     <FadeIn>
       <article aria-labelledby="next-title" className="bracket group relative flex flex-col gap-8 p-8 sm:p-12 md:flex-row md:items-center md:justify-between">
         <div className="flex items-start gap-6">
-          <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/15 text-mute transition-all duration-700 group-hover:rotate-90 group-hover:border-violet/60 group-hover:text-glow">
+          <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/15 text-mute transition-all duration-700 group-hover:rotate-90 group-hover:border-gold/60 group-hover:text-glow">
             <Plus className="h-6 w-6" aria-hidden />
           </span>
           <div>

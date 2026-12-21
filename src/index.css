@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Surfaces: cool near-black so coloured light reads as light, not paint */
-  --color-ink: #05060b;
-  --color-ink-2: #090a13;
-  --color-ink-3: #0f111c;
-  --color-bone: #f3f4f8;
-  --color-mute: #989cb0;
+  /* Theme: black, white, red and gold. Surfaces are a warm near-black. */
+  --color-ink: #060504;
+  --color-ink-2: #0b0907;
+  --color-ink-3: #12100d;
+  --color-bone: #f6f3ec;
+  --color-mute: #a49d91;
   --color-line: rgb(255 255 255 / 0.09);
 
   /* Brand: the logo's own colours. Red is the spark — kept for the mark and errors. */
@@ -14,13 +14,13 @@
   --color-logo-bar: #dfe7e0;
   --color-logo-star: #e0231c;
 
-  /* Aurora: ambient light around the brand */
-  --color-rose: #ff6aa8;
-  --color-violet: #9b85ff;
-  --color-azure: #5aa8ff;
-  --color-mint: #43e6b5;
+  /* Accents: red (a brighter take on the logo's star) and gold */
+  --color-ember: #ff3b30;
+  --color-gold: #d4a857;
+  --color-champagne: #f1dca8; /* light gold */
+  --color-pearl: #f6ead0; /* warm white glint */
   /* Single-colour accent for small marks (indices, dots, focus) */
-  --color-glow: #b4a6ff;
+  --color-glow: #e6bf73;
 
   /* Inter for text, Space Grotesk for headings, JetBrains Mono for small HUD labels */
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -58,8 +58,8 @@ body {
 }
 
 ::selection {
-  background: rgb(155 133 255 / 0.55);
-  color: var(--color-bone);
+  background: rgb(212 168 87 / 0.9);
+  color: var(--color-ink);
 }
 
 :focus-visible {
@@ -147,35 +147,35 @@ html.has-cursor textarea {
   cursor: text;
 }
 
-/* ---------- Aurora design language ---------- */
+/* ---------- Black, white, red and gold ---------- */
 
-/* The one brand gradient. Rose sits next to the logo's red star; mint closes it cool. */
+/* The brand flare: the logo's red burning into gold. Used for fills, progress lines and edges. */
 :root {
-  --aurora: linear-gradient(100deg, var(--color-rose) 0%, var(--color-violet) 36%, var(--color-azure) 70%, var(--color-mint) 100%);
-  --aurora-conic: conic-gradient(
+  --flare: linear-gradient(100deg, var(--color-ember) 0%, #e8603a 22%, var(--color-gold) 55%, var(--color-champagne) 100%);
+  --flare-conic: conic-gradient(
     from var(--edge-angle),
-    var(--color-violet),
-    var(--color-azure),
-    var(--color-mint),
-    var(--color-rose),
-    var(--color-violet)
+    var(--color-gold),
+    var(--color-champagne),
+    var(--color-gold),
+    var(--color-ember),
+    var(--color-gold)
   );
 }
 
-.text-aurora {
-  background: var(--aurora);
+.text-flare {
+  background: var(--flare);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: aurora-pan 12s ease-in-out infinite alternate;
+  animation: flare-pan 12s ease-in-out infinite alternate;
   /* Italic glyphs overhang their box; keep the gradient from clipping them. */
   padding-right: 0.08em;
   margin-right: -0.08em;
 }
-/* Subtle gradient for accent words in headings: violet to soft azure to mint */
+/* Accent words in headings: light gold into deep gold */
 .text-gradient {
-  background: linear-gradient(100deg, #c9b8ff 0%, #93b8ff 48%, #86e2cb 100%);
+  background: linear-gradient(100deg, #f8e6bd 0%, #e2b866 50%, #c8913c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -183,11 +183,11 @@ html.has-cursor textarea {
   text-shadow: none;
 }
 
-.bg-aurora {
-  background: var(--aurora);
+.bg-flare {
+  background: var(--flare);
 }
 
-@keyframes aurora-pan {
+@keyframes flare-pan {
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
 }
@@ -197,7 +197,7 @@ html.has-cursor textarea {
   .glass {
     background:
       linear-gradient(160deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.012) 60%),
-      rgb(12 13 24 / 0.55);
+      rgb(14 12 10 / 0.55);
     border: 1px solid rgb(255 255 255 / 0.08);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.07),
@@ -226,7 +226,7 @@ html.has-cursor textarea {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: var(--aurora-conic);
+  background: var(--flare-conic);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -255,7 +255,7 @@ html.has-cursor textarea {
 .glass-tile {
   background:
     linear-gradient(145deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 55%),
-    rgb(14 15 28 / 0.72);
+    rgb(18 15 12 / 0.72);
   border: 1px solid rgb(255 255 255 / 0.12);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.12),
@@ -278,16 +278,16 @@ html.has-cursor textarea {
     box-shadow 0.3s;
 }
 .field::placeholder {
-  color: rgb(152 156 176 / 0.55);
+  color: rgb(164 157 145 / 0.55);
 }
 .field:hover {
   border-color: rgb(255 255 255 / 0.14);
 }
 .field:focus {
   outline: none;
-  background: rgb(155 133 255 / 0.05);
-  border-color: rgb(155 133 255 / 0.6);
-  box-shadow: 0 0 0 4px rgb(155 133 255 / 0.14);
+  background: rgb(212 168 87 / 0.05);
+  border-color: rgb(212 168 87 / 0.6);
+  box-shadow: 0 0 0 4px rgb(212 168 87 / 0.14);
 }
 .field[aria-invalid='true'] {
   border-color: rgb(239 41 41 / 0.7);
@@ -300,7 +300,7 @@ html.has-cursor textarea {
   -webkit-text-stroke: 1px rgb(243 244 248 / 0.2);
 }
 
-/* Ambient aurora behind the page: large soft gradients drifting on the compositor only. */
+/* Ambient light behind the page (no-WebGL fallback): large soft gradients drifting on the compositor only. */
 .aurora-blob {
   position: absolute;
   border-radius: 9999px;

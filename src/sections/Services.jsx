@@ -78,7 +78,7 @@ export default function Services() {
                   className="group w-full text-left"
                 >
                   <span className="block h-px w-full bg-white/15">
-                    <span className={`block h-full origin-left bg-aurora transition-transform duration-700 ${active === i ? 'scale-x-100' : 'scale-x-0'}`} />
+                    <span className={`block h-full origin-left bg-flare transition-transform duration-700 ${active === i ? 'scale-x-100' : 'scale-x-0'}`} />
                   </span>
                   <span className={`mt-3 block font-mono text-[10px] uppercase tracking-[0.18em] transition-colors ${active === i ? 'text-bone' : 'text-mute group-hover:text-bone/80'}`}>
                     0{i + 1} · {sv.title}

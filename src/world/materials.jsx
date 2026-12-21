@@ -15,14 +15,15 @@ export const useUniformsRef = (uniforms) =>
     [uniforms],
   )
 
-export const AURORA = { violet: '#9b85ff', azure: '#5aa8ff', mint: '#43e6b5', rose: '#ff6aa8', gold: '#ffd9a0' }
+/** The 3D palette, shared with the CSS tokens: gold, light gold, warm white, red, and a hot spark for light. */
+export const PALETTE = { gold: '#d4a857', champagne: '#f1dca8', pearl: '#f6ead0', ember: '#ff3b30', spark: '#ffd9a0' }
 
 /* ------------------------------------------------------------------ */
 /* Glass                                                               */
 /* ------------------------------------------------------------------ */
 
 /**
- * Glass. "high" is physically based reflection with a thin-film iridescent sheen, blended
+ * Glass. "high" is physically based reflection of the warm studio light, blended
  * additively over whatever is behind: it reads as clear glass, keeps real environment
  * reflections, and needs no extra transmission render pass. Every glass surface shares
  * this one configuration, so the GPU compiles a single program for all of them.
@@ -35,10 +36,6 @@ export function Glass({ quality = 'high', opacity = 1 }) {
         color="#000000"
         metalness={0}
         roughness={0.06}
-        iridescence={1}
-        iridescenceIOR={1.35}
-        iridescenceThicknessMinimum={150}
-        iridescenceThicknessMaximum={700}
         envMapIntensity={2.4 * opacity}
         specularIntensity={1}
         transparent
@@ -64,7 +61,7 @@ const fresnelVert = /* glsl */ `
 const fresnelFrag = /* glsl */ `
   uniform vec3 uTint; uniform float uTime; uniform float uOpacity;
   varying vec3 vN; varying vec3 vV; varying vec3 vW;
-  vec3 iri(float t) { return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67))); }
+  vec3 iri(float t) { return mix(vec3(0.83, 0.62, 0.3), vec3(1.0, 0.93, 0.8), 0.5 + 0.5 * cos(6.28318 * t)); }
   void main() {
     float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
     vec3 film = iri(f * 1.4 + vW.y * 0.08 + uTime * 0.04);
@@ -91,7 +88,7 @@ function FresnelGlass({ tint, opacity }) {
 /* ------------------------------------------------------------------ */
 /* Volumetric light cone (additive, soft-edged)                        */
 /* ------------------------------------------------------------------ */
-export function LightCone({ color = AURORA.mint, intensity = 0.5, radius = 2.5, height = 10, ...rest }) {
+export function LightCone({ color = PALETTE.pearl, intensity = 0.5, radius = 2.5, height = 10, ...rest }) {
   const uniforms = useMemo(() => ({ uColor: { value: new THREE.Color(color) }, uI: { value: intensity } }), [color, intensity])
   return (
     <mesh {...rest}>
@@ -127,7 +124,7 @@ export function LightCone({ color = AURORA.mint, intensity = 0.5, radius = 2.5, 
 /* ------------------------------------------------------------------ */
 /* Light filaments: curved strands with light travelling outward       */
 /* ------------------------------------------------------------------ */
-export function Filaments({ count = 120, inner = 1.2, outer = [4, 9], segments = 28, color = AURORA.gold, burstRef, seed = 1, ...rest }) {
+export function Filaments({ count = 120, inner = 1.2, outer = [4, 9], segments = 28, color = PALETTE.spark, burstRef, seed = 1, ...rest }) {
   const geometry = useMemo(() => {
     let r = seed * 9301
     const rand = () => ((r = (r * 9301 + 49297) % 233280) / 233280)
@@ -202,7 +199,7 @@ export function Dust({ count = 2400, box = 40, size = 26 }) {
   const geometry = useMemo(() => {
     const p = new Float32Array(count * 3)
     const c = new Float32Array(count * 3)
-    const palette = [AURORA.violet, AURORA.azure, AURORA.mint, AURORA.rose, '#d8dbea', '#d8dbea', '#d8dbea'].map((h) => new THREE.Color(h))
+    const palette = [PALETTE.gold, PALETTE.champagne, PALETTE.pearl, PALETTE.ember, '#eae3d6', '#eae3d6', '#eae3d6'].map((h) => new THREE.Color(h))
     for (let i = 0; i < count; i++) {
       p[i * 3] = Math.random() * box
       p[i * 3 + 1] = Math.random() * box

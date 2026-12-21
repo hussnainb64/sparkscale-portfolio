@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { MeshReflectorMaterial, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 import { useStarGeometry, LOGO_STAR } from '../../three/shared'
-import { AURORA, Filaments, Glass, LightCone } from '../materials'
+import { PALETTE, Filaments, Glass, LightCone } from '../materials'
 import { journey } from '../journey'
 
 /*
@@ -12,7 +12,7 @@ import { journey } from '../journey'
  */
 const H = [188, 297, 406].map((h) => (h / 406) * 6.4)
 const PITCH = 1.9
-const tints = [AURORA.violet, AURORA.azure, AURORA.mint]
+const tints = [PALETTE.gold, PALETTE.pearl, PALETTE.ember]
 
 function Pillar({ i, quality }) {
   const core = useRef()
@@ -60,7 +60,7 @@ function Star() {
           <meshStandardMaterial color={LOGO_STAR} emissive={LOGO_STAR} emissiveIntensity={1.4} roughness={0.2} />
         </mesh>
       </group>
-      <Filaments count={70} inner={1.2} outer={[2.5, 6]} burstRef={burst} seed={7} color={AURORA.gold} />
+      <Filaments count={70} inner={1.2} outer={[2.5, 6]} burstRef={burst} seed={7} color={PALETTE.spark} />
     </group>
   )
 }
@@ -73,13 +73,13 @@ export default function Pillars({ quality, mirror, position }) {
           <Pillar key={i} i={i} quality={quality} />
         ))}
         <Star />
-        <LightCone color={AURORA.violet} intensity={0.35} radius={5} height={16} position={[PITCH, 9, -1]} rotation={[Math.PI, 0, 0]} />
+        <LightCone color={PALETTE.gold} intensity={0.35} radius={5} height={16} position={[PITCH, 9, -1]} rotation={[Math.PI, 0, 0]} />
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[PITCH, 0, 0]}>
           <circleGeometry args={[140, 64]} />
           {mirror ? (
-            <MeshReflectorMaterial blur={[200, 60]} resolution={512} mixBlur={1} mixStrength={14} roughness={0.85} depthScale={1} color="#0c0d14" metalness={0.6} />
+            <MeshReflectorMaterial blur={[200, 60]} resolution={512} mixBlur={1} mixStrength={14} roughness={0.85} depthScale={1} color="#0f0d0b" metalness={0.6} />
           ) : (
-            <meshStandardMaterial color="#0b0c12" metalness={0.8} roughness={0.35} />
+            <meshStandardMaterial color="#0e0c0a" metalness={0.8} roughness={0.35} />
           )}
         </mesh>
       </group>

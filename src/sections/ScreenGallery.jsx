@@ -91,9 +91,9 @@ export default function ScreenGallery({ id, title, screens, size = [1096, 569], 
       ) : (
         <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95)]">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose/50" />
-            <span className="h-2.5 w-2.5 rounded-full bg-violet/50" />
-            <span className="h-2.5 w-2.5 rounded-full bg-mint/50" />
+            <span className="h-2.5 w-2.5 rounded-full bg-ember/50" />
+            <span className="h-2.5 w-2.5 rounded-full bg-gold/50" />
+            <span className="h-2.5 w-2.5 rounded-full bg-pearl/50" />
             <span className="ml-3 truncate font-mono text-[10px] text-mute">
               {title} — {screens[active].label}
             </span>
@@ -129,7 +129,7 @@ export default function ScreenGallery({ id, title, screens, size = [1096, 569], 
                     i === active ? 'border-white/25 text-bone' : 'border-white/[0.07] text-mute hover:text-bone'
                   }`
                 : `relative shrink-0 overflow-hidden rounded-full border px-3.5 py-1.5 text-xs transition-colors duration-300 ${
-                    i === active ? 'border-violet/40 bg-violet/10 text-bone' : 'border-line bg-white/[0.02] text-mute hover:text-bone'
+                    i === active ? 'border-gold/40 bg-gold/10 text-bone' : 'border-line bg-white/[0.02] text-mute hover:text-bone'
                   }`
             }
           >
@@ -144,7 +144,7 @@ export default function ScreenGallery({ id, title, screens, size = [1096, 569], 
               <span
                 key={`${active}-${auto}`}
                 aria-hidden
-                className="absolute bottom-0 left-0 h-px w-full origin-left bg-aurora"
+                className="absolute bottom-0 left-0 h-px w-full origin-left bg-flare"
                 style={{ animation: `galleryprogress ${INTERVAL}ms linear forwards` }}
               />
             )}

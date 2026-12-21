@@ -16,8 +16,8 @@ export default function Footer() {
 
   return (
     <footer className="relative z-10 overflow-hidden border-t border-white/10 bg-ink/70 backdrop-blur-md">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/60 to-transparent" />
-      <Glow tone="violet" alpha={0.2} className="-bottom-1/2 left-1/2 h-[80vh] w-[120vw] -translate-x-1/2" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+      <Glow tone="gold" alpha={0.2} className="-bottom-1/2 left-1/2 h-[80vh] w-[120vw] -translate-x-1/2" />
       <div className="shell relative pb-10 pt-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>

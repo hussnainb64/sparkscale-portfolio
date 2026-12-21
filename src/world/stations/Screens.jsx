@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { RoundedBox, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
 import { projects } from '../../data/site'
-import { AURORA, Glass } from '../materials'
+import { PALETTE, Glass } from '../materials'
 import { journey } from '../journey'
 
 /*
@@ -14,7 +14,7 @@ import { journey } from '../journey'
 /** Projects that have screenshots to show (the order the camera visits them). */
 export const SHOWCASE = projects.filter((p) => p.screens?.length)
 export const CLUSTER = (k) => new THREE.Vector3(k * 15, (k % 2) * 1.2, -k * 10)
-const bursts = [AURORA.violet, AURORA.mint, AURORA.rose]
+const bursts = [PALETTE.gold, PALETTE.pearl, PALETTE.ember]
 
 const cache = new Map()
 const loader = new THREE.TextureLoader()
@@ -104,7 +104,7 @@ function Cluster({ project, k, quality, mobile, started, panels }) {
         )}
       </group>
       <Sparkles count={mobile ? 40 : 120} scale={[12, 7, 6]} position={[0, 0, -2]} size={4} speed={0.4} color={bursts[k % bursts.length]} />
-      <Sparkles count={mobile ? 20 : 60} scale={[10, 6, 5]} position={[0, 0, -3]} size={6} speed={0.25} color={AURORA.gold} opacity={0.6} />
+      <Sparkles count={mobile ? 20 : 60} scale={[10, 6, 5]} position={[0, 0, -3]} size={6} speed={0.25} color={PALETTE.spark} opacity={0.6} />
     </group>
   )
 }

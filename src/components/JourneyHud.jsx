@@ -18,7 +18,7 @@ export default function JourneyHud({ show }) {
     >
       {/* Top progress line (all sizes) */}
       <div aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-white/[0.04]">
-        <div className="h-full origin-left bg-aurora" style={{ transform: `scaleX(${progress / 100})` }} />
+        <div className="h-full origin-left bg-flare" style={{ transform: `scaleX(${progress / 100})` }} />
       </div>
 
       <nav aria-label="Journey" className="pointer-events-auto absolute left-5 top-1/2 hidden -translate-y-1/2 xl:block">
@@ -35,7 +35,7 @@ export default function JourneyHud({ show }) {
                 className="group flex items-center gap-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em]"
               >
                 <span
-                  className={`h-px transition-all duration-500 ${active === i ? 'w-8 bg-aurora' : 'w-3 bg-white/30 group-hover:w-5 group-hover:bg-white/60'}`}
+                  className={`h-px transition-all duration-500 ${active === i ? 'w-8 bg-flare' : 'w-3 bg-white/30 group-hover:w-5 group-hover:bg-white/60'}`}
                   aria-hidden
                 />
                 <span

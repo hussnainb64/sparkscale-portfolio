@@ -4,7 +4,7 @@ import { Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
 import { technologies } from '../../data/site'
 import { brandIcons, genericGlyph } from '../../data/techIcons'
-import { AURORA, useUniformsRef } from '../materials'
+import { PALETTE, useUniformsRef } from '../materials'
 import { journey, notify } from '../journey'
 
 /*
@@ -20,11 +20,6 @@ const TEX_W = 2048
 const TEX_H = Math.round((TEX_W * H) / (R * SPAN))
 const FONT = '"Space Grotesk", Inter, sans-serif'
 
-function lum(hex) {
-  const n = parseInt(hex, 16)
-  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255
-}
-
 /**
  * Draw a technology into one half of the shared canvas (slot 0 = top, 1 = bottom):
  * icon on the left, name beside it.
@@ -39,7 +34,8 @@ function draw(ctx, tech, slot) {
   const icon = h * 0.42
   const ix = w * 0.1
   const iy = (h - icon) / 2
-  const color = si && lum(si.hex) > 0.32 ? `#${si.hex}` : '#f3f4f8'
+  // Icons in the site's gold rather than each brand's own colour, to keep the theme.
+  const color = PALETTE.champagne
   ctx.save()
   ctx.shadowColor = color
   ctx.shadowBlur = 40
@@ -49,7 +45,7 @@ function draw(ctx, tech, slot) {
     ctx.fillStyle = color
     ctx.fill(new Path2D(si.path))
   } else {
-    ctx.fillStyle = AURORA.violet
+    ctx.fillStyle = PALETTE.gold
     ctx.font = `600 ${Math.round(icon * 0.5)}px ${FONT}`
     ctx.textBaseline = 'middle'
     ctx.fillText(genericGlyph[tech.icon] ?? '•', ix, h / 2)
@@ -66,7 +62,7 @@ function draw(ctx, tech, slot) {
   }
   ctx.fillStyle = '#f3f4f8'
   ctx.textBaseline = 'middle'
-  ctx.shadowColor = 'rgba(155,133,255,0.5)'
+  ctx.shadowColor = 'rgba(212,168,87,0.45)'
   ctx.shadowBlur = 30
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${-size * 0.03}px`
   ctx.fillText(tech.name, tx, h / 2)
@@ -108,7 +104,7 @@ export default function TechWall({ mobile, position }) {
       uMix: { value: 1 },
       uTime: { value: 0 },
       uAspect: { value: (R * SPAN) / H },
-      uRim: { value: new THREE.Color(AURORA.violet) },
+      uRim: { value: new THREE.Color(PALETTE.gold) },
     }),
     [surface],
   )
@@ -191,7 +187,7 @@ export default function TechWall({ mobile, position }) {
               vec4 c = mix(a, b, w);
               // Dark glass with a soft vertical falloff and a slow sheen.
               // (Linear values: they brighten a lot on the way to the screen.)
-              vec3 glass = vec3(0.004, 0.005, 0.011) + vec3(0.012, 0.01, 0.03) * (1.0 - uv.y);
+              vec3 glass = vec3(0.006, 0.005, 0.004) + vec3(0.024, 0.014, 0.006) * (1.0 - uv.y);
               float sheen = smoothstep(0.08, 0.0, abs(uv.x - fract(uTime * 0.05) * 1.6 + 0.3)) * 0.02;
               // Thin luminous rim.
               float d = min(min(uv.x, 1.0 - uv.x) * uAspect, min(uv.y, 1.0 - uv.y));
@@ -203,7 +199,7 @@ export default function TechWall({ mobile, position }) {
             }`}
         />
       </mesh>
-      <Sparkles count={mobile ? 20 : 60} scale={[22, 8, 6]} position={[0, 0, 4]} size={3} speed={0.3} color={AURORA.azure} />
+      <Sparkles count={mobile ? 20 : 60} scale={[22, 8, 6]} position={[0, 0, 4]} size={3} speed={0.3} color={PALETTE.champagne} />
     </group>
   )
 }

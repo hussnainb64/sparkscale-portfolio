@@ -109,7 +109,7 @@ export default function Contact() {
                   <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">{d.k}</dt>
                   <dd className="text-right text-bone">
                     {d.email ? (
-                      <EmailLink className="break-all underline decoration-white/20 underline-offset-4 transition-colors hover:text-glow hover:decoration-violet">
+                      <EmailLink className="break-all underline decoration-white/20 underline-offset-4 transition-colors hover:text-glow hover:decoration-gold">
                         {d.v}
                       </EmailLink>
                     ) : (
@@ -127,7 +127,7 @@ export default function Contact() {
                 data-cursor="accent"
                 className="edge glass group inline-flex items-center gap-4 rounded-full py-2 pl-2 pr-6"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-aurora text-ink shadow-[0_8px_30px_-8px_rgb(155_133_255/0.8)] transition-transform duration-500 group-hover:rotate-[-12deg]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-flare text-ink shadow-[0_8px_30px_-8px_rgb(212_168_87/0.8)] transition-transform duration-500 group-hover:rotate-[-12deg]">
                   <Mail className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
@@ -193,9 +193,9 @@ export default function Contact() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="mt-5 flex items-start gap-2 rounded-xl border border-mint/25 bg-mint/[0.06] p-4 text-sm text-bone"
+                  className="mt-5 flex items-start gap-2 rounded-xl border border-pearl/25 bg-pearl/[0.06] p-4 text-sm text-bone"
                 >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-mint" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-pearl" aria-hidden />
                   {sent === 'gmail'
                     ? 'Gmail opened in a new tab with your message filled in. Press Send there to deliver it.'
                     : 'Your email app opened with your message filled in. Press Send there to deliver it.'}

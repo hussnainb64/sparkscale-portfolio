@@ -51,8 +51,8 @@ export default function Hero({ ready }) {
         <div className="max-w-[440px]">
           <motion.p {...fade(0.9)} className="mb-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-bone/80 sm:text-[11px]">
             <span className="relative inline-flex h-2 w-2" aria-hidden>
-              <span className="absolute inset-0 animate-[ping-soft_2.4s_ease-out_infinite] rounded-full bg-mint" />
-              <span className="relative inline-block h-2 w-2 rounded-full bg-mint" />
+              <span className="absolute inset-0 animate-[ping-soft_2.4s_ease-out_infinite] rounded-full bg-pearl" />
+              <span className="relative inline-block h-2 w-2 rounded-full bg-pearl" />
             </span>
             Independent Software Developer &amp; Digital Creator
           </motion.p>
@@ -82,7 +82,7 @@ export default function Hero({ ready }) {
         <a href="#about" onClick={go('about')} className="flex items-center gap-3 transition-colors hover:text-bone sm:absolute sm:left-1/2 sm:-translate-x-1/2" aria-label="Scroll to About section">
           Scroll to begin
           <span className="relative h-8 w-px overflow-hidden bg-white/10" aria-hidden>
-            <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2s_cubic-bezier(0.76,0,0.24,1)_infinite] bg-gradient-to-b from-violet to-mint" />
+            <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2s_cubic-bezier(0.76,0,0.24,1)_infinite] bg-gradient-to-b from-gold to-pearl" />
           </span>
         </a>
       </motion.div>

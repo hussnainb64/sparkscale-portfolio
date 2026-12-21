@@ -9,9 +9,9 @@ function Frame({ title, children }) {
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-ink-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-rose/50" />
-        <span className="h-2.5 w-2.5 rounded-full bg-violet/50" />
-        <span className="h-2.5 w-2.5 rounded-full bg-mint/50" />
+        <span className="h-2.5 w-2.5 rounded-full bg-ember/50" />
+        <span className="h-2.5 w-2.5 rounded-full bg-gold/50" />
+        <span className="h-2.5 w-2.5 rounded-full bg-pearl/50" />
         <span className="ml-3 truncate font-mono text-[10px] text-mute">{title}</span>
       </div>
       <div className="min-h-0 flex-1">{children}</div>
@@ -40,7 +40,7 @@ export function InventoryPreview() {
         <div className="flex flex-col gap-3 p-3 sm:p-4">
           <div className="flex items-center justify-between">
             <div className={`${line} w-1/3`} />
-            <div className="h-5 w-16 rounded-full bg-aurora" />
+            <div className="h-5 w-16 rounded-full bg-flare" />
           </div>
           <div className="grid grid-cols-3 gap-2">
             {[0, 1, 2].map((i) => (
@@ -54,7 +54,7 @@ export function InventoryPreview() {
             {bars.map((h, i) => (
               <div
                 key={i}
-                className={`flex-1 rounded-t-sm ${i === bars.length - 1 ? 'bg-gradient-to-t from-violet to-mint' : 'bg-bone/25'}`}
+                className={`flex-1 rounded-t-sm ${i === bars.length - 1 ? 'bg-gradient-to-t from-gold to-pearl' : 'bg-bone/25'}`}
                 style={{ height: `${h}%` }}
               />
             ))}
@@ -84,7 +84,7 @@ export function LegalPreview() {
               <div className={`rounded-md border border-white/10 ${i === 2 ? 'h-14' : 'h-6'}`} />
             </div>
           ))}
-          <div className="mt-auto flex items-center gap-2 rounded-md border border-violet/40 bg-violet/10 px-2.5 py-2 text-[9px] text-bone sm:text-[10px]">
+          <div className="mt-auto flex items-center gap-2 rounded-md border border-gold/40 bg-gold/10 px-2.5 py-2 text-[9px] text-bone sm:text-[10px]">
             <Sparkles className="h-3 w-3 text-glow" aria-hidden /> AI assist
           </div>
           <div className="flex -space-x-1.5">

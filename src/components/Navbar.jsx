@@ -77,7 +77,7 @@ export default function Navbar({ show }) {
               href="#contact"
               onClick={go('contact')}
               data-cursor="accent"
-              className="flex h-10 items-center rounded-full bg-bone px-4 text-ink transition-shadow hover:shadow-[0_0_30px_-4px_rgb(155_133_255/0.8)]"
+              className="flex h-10 items-center rounded-full bg-bone px-4 text-ink transition-shadow hover:shadow-[0_0_30px_-4px_rgb(212_168_87/0.8)]"
             >
               Contact
             </a>
@@ -98,8 +98,8 @@ export default function Navbar({ show }) {
             exit={{ clipPath: 'circle(0% at calc(100% - 90px) 44px)', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           >
-            <Glow tone="violet" alpha={0.3} className="-right-1/4 -top-1/4 h-[90vmax] w-[90vmax]" />
-            <Glow tone="mint" alpha={0.12} className="-bottom-1/3 -left-1/4 h-[80vmax] w-[80vmax]" />
+            <Glow tone="gold" alpha={0.3} className="-right-1/4 -top-1/4 h-[90vmax] w-[90vmax]" />
+            <Glow tone="pearl" alpha={0.12} className="-bottom-1/3 -left-1/4 h-[80vmax] w-[80vmax]" />
             <ul className="relative mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center">
               {navLinks.map(({ id, label }, i) => (
                 <li key={id} className="overflow-hidden border-b border-white/[0.06]">

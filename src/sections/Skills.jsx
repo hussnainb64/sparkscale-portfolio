@@ -145,9 +145,9 @@ function TechSphere({ highlight, setHighlight }) {
       data-cursor
     >
       {/* Core light and orbital guides */}
-      <div className="pointer-events-none absolute inset-[18%] rounded-full bg-[radial-gradient(closest-side,rgb(155_133_255/0.28),rgb(90_168_255/0.08)_55%,transparent)]" />
-      <div className="pointer-events-none absolute inset-[14%] rounded-full border border-violet/15" />
-      <div className="pointer-events-none absolute inset-[30%] rounded-full border border-azure/10" />
+      <div className="pointer-events-none absolute inset-[18%] rounded-full bg-[radial-gradient(closest-side,rgb(212_168_87/0.28),rgb(241_220_168/0.08)_55%,transparent)]" />
+      <div className="pointer-events-none absolute inset-[14%] rounded-full border border-gold/15" />
+      <div className="pointer-events-none absolute inset-[30%] rounded-full border border-champagne/10" />
       <div className="pointer-events-none absolute inset-[4%] rounded-full border border-dashed border-white/[0.05]" />
 
       {technologies.map((t, i) => (
@@ -160,7 +160,7 @@ function TechSphere({ highlight, setHighlight }) {
         >
           <div
             className={`glass-tile group flex h-[68px] w-[68px] flex-col items-center justify-center gap-1 rounded-2xl text-bone transition-[border-color,color,transform] duration-300 sm:h-20 sm:w-20 ${
-              highlight === t.name ? '!border-violet/80 text-glow scale-110 shadow-[0_0_30px_-4px_rgb(155_133_255/0.7)]' : ''
+              highlight === t.name ? '!border-gold/80 text-glow scale-110 shadow-[0_0_30px_-4px_rgb(212_168_87/0.7)]' : ''
             }`}
           >
             <TechIcon icon={t.icon} className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -243,7 +243,7 @@ export default function Skills() {
                     onPointerEnter={() => setHighlight(t.name)}
                     onPointerLeave={() => setHighlight(null)}
                     className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors duration-300 ${
-                      highlight === t.name ? 'border-violet/40 bg-violet/10 text-bone' : 'border-white/[0.06] bg-white/[0.02] text-mute'
+                      highlight === t.name ? 'border-gold/40 bg-gold/10 text-bone' : 'border-white/[0.06] bg-white/[0.02] text-mute'
                     }`}
                   >
                     <TechIcon icon={t.icon} className={`h-4 w-4 shrink-0 ${highlight === t.name ? 'text-glow' : ''}`} />

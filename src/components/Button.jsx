@@ -6,15 +6,15 @@ const base =
 
 const variants = {
   primary:
-    'bg-bone text-ink px-7 py-4 shadow-[0_10px_40px_-12px_rgb(155_133_255/0.55)] hover:shadow-[0_14px_50px_-10px_rgb(155_133_255/0.8)]',
+    'bg-bone text-ink px-7 py-4 shadow-[0_10px_40px_-12px_rgb(212_168_87/0.55)] hover:shadow-[0_14px_50px_-10px_rgb(212_168_87/0.8)]',
   ghost: 'edge glass glass-blur text-bone px-7 py-4',
   small:
-    'bg-bone text-ink px-5 py-2.5 shadow-[0_8px_30px_-12px_rgb(155_133_255/0.6)] hover:shadow-[0_10px_36px_-10px_rgb(155_133_255/0.85)]',
+    'bg-bone text-ink px-5 py-2.5 shadow-[0_8px_30px_-12px_rgb(212_168_87/0.6)] hover:shadow-[0_10px_36px_-10px_rgb(212_168_87/0.85)]',
 }
 
 const fills = {
-  primary: 'bg-aurora',
-  small: 'bg-aurora',
+  primary: 'bg-flare',
+  small: 'bg-flare',
   ghost: 'bg-white/[0.07]',
 }
 

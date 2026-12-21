@@ -5,19 +5,19 @@
  */
 
 const tones = {
-  violet: '155 133 255',
-  azure: '90 168 255',
-  mint: '67 230 181',
-  rose: '255 106 168',
+  gold: '212 168 87',
+  champagne: '241 220 168',
+  pearl: '246 234 208',
+  ember: '255 74 61',
 }
 
 const glowBg = (tone, alpha) => `radial-gradient(closest-side, rgb(${tones[tone]} / ${alpha}), transparent)`
 
 const blobs = [
-  { tone: 'violet', a: 0.22, style: { left: '-18vw', top: '-22vh', width: '70vw', height: '70vw' }, dur: '34s', dx: '8vw', dy: '6vh' },
-  { tone: 'azure', a: 0.16, style: { right: '-22vw', top: '18vh', width: '62vw', height: '62vw' }, dur: '40s', dx: '-7vw', dy: '8vh' },
-  { tone: 'mint', a: 0.09, style: { left: '20vw', bottom: '-36vh', width: '58vw', height: '58vw' }, dur: '46s', dx: '6vw', dy: '-6vh' },
-  { tone: 'rose', a: 0.1, style: { right: '6vw', bottom: '-20vh', width: '40vw', height: '40vw' }, dur: '38s', dx: '-5vw', dy: '-5vh' },
+  { tone: 'gold', a: 0.22, style: { left: '-18vw', top: '-22vh', width: '70vw', height: '70vw' }, dur: '34s', dx: '8vw', dy: '6vh' },
+  { tone: 'champagne', a: 0.16, style: { right: '-22vw', top: '18vh', width: '62vw', height: '62vw' }, dur: '40s', dx: '-7vw', dy: '8vh' },
+  { tone: 'pearl', a: 0.09, style: { left: '20vw', bottom: '-36vh', width: '58vw', height: '58vw' }, dur: '46s', dx: '6vw', dy: '-6vh' },
+  { tone: 'ember', a: 0.1, style: { right: '6vw', bottom: '-20vh', width: '40vw', height: '40vw' }, dur: '38s', dx: '-5vw', dy: '-5vh' },
 ]
 
 export default function AuroraBackdrop() {

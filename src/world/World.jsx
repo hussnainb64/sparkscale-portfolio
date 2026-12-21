@@ -7,7 +7,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { journey } from './journey'
-import { AURORA, Dust } from './materials'
+import { PALETTE, Dust } from './materials'
 import Origin from './stations/Origin'
 import Chamber from './stations/Chamber'
 import Monoliths from './stations/Monoliths'
@@ -34,13 +34,13 @@ const P = {
 
 // Atmosphere per station: background/fog colour and the key light's tint.
 const ATMOS = [
-  ['#07060f', AURORA.violet],
-  ['#050a0e', AURORA.azure],
-  ['#08061a', AURORA.violet],
-  ['#0b0614', AURORA.rose],
-  ['#04090b', AURORA.mint],
-  ['#06050d', AURORA.violet],
-  ['#07060f', AURORA.azure],
+  ['#0a0806', PALETTE.gold],
+  ['#070605', PALETTE.champagne],
+  ['#0a0806', PALETTE.gold],
+  ['#0d0706', PALETTE.ember],
+  ['#080706', PALETTE.pearl],
+  ['#0c0706', PALETTE.ember],
+  ['#0a0806', PALETTE.gold],
 ].map(([bg, key]) => [new THREE.Color(bg), new THREE.Color(key)])
 
 const UP = V(0, 1, 0)
@@ -160,7 +160,7 @@ function Lights() {
     <>
       <ambientLight intensity={0.25} />
       <directionalLight position={[6, 10, 8]} intensity={1.1} />
-      <directionalLight ref={key} position={[-8, 3, -4]} intensity={1.4} color={AURORA.violet} />
+      <directionalLight ref={key} position={[-8, 3, -4]} intensity={1.4} color={PALETTE.gold} />
     </>
   )
 }
@@ -183,10 +183,10 @@ function buildStudio(gl) {
     env.add(m)
   }
   panel('#ffffff', 2.2, [0, 7, -6], [0, 0, 0], [14, 4, 1])
-  panel(AURORA.violet, 3, [-7, 1, 0], [0, Math.PI / 2, 0], [16, 1.2, 1])
-  panel(AURORA.azure, 3, [7, 2, 1], [0, -Math.PI / 2, 0], [16, 1.2, 1])
-  panel(AURORA.mint, 1.6, [0, -5, 4], [-Math.PI / 2, 0, 0], [8, 1.2, 1])
-  panel(AURORA.rose, 2, [4, 3, 6], [0, 0, 0], [5, 5, 1], true)
+  panel(PALETTE.gold, 3, [-7, 1, 0], [0, Math.PI / 2, 0], [16, 1.2, 1])
+  panel(PALETTE.champagne, 3, [7, 2, 1], [0, -Math.PI / 2, 0], [16, 1.2, 1])
+  panel(PALETTE.pearl, 1.6, [0, -5, 4], [-Math.PI / 2, 0, 0], [8, 1.2, 1])
+  panel(PALETTE.ember, 2, [4, 3, 6], [0, 0, 0], [5, 5, 1], true)
   panel('#ffffff', 1.2, [0, 1, 8], [0, Math.PI, 0], [10, 2, 1])
   const pmrem = new THREE.PMREMGenerator(gl)
   const rt = pmrem.fromScene(env, 0, 0.1, 50)
@@ -241,8 +241,8 @@ function Precompile({ onDone }) {
     const studio = buildStudio(gl)
     scene.environment = studio.texture
     // Fog and background must exist before compiling: fog changes every shader.
-    scene.fog = new THREE.FogExp2('#07060f', 0.022)
-    scene.background = new THREE.Color('#07060f')
+    scene.fog = new THREE.FogExp2('#0a0806', 0.022)
+    scene.background = new THREE.Color('#0a0806')
     const hidden = []
     scene.traverse((o) => {
       if (o.userData.station && !o.visible) {
