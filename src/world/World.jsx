@@ -79,7 +79,8 @@ function pose(i, aspect, wide, out) {
     case 1:
       return frame(V(0, 2.4, 0).add(P.about), 7.4 - l * 1.2, D.front, aspect, wide, 0.3, out)
     case 2:
-      return frame(P.services, 3.1, D.front, aspect, wide, 0.36, out)
+      // Focus a little above the slabs so they sit lower, clear of the section heading.
+      return frame(V(0, 0.5, 0).add(P.services), 3.6, D.front, aspect, wide, 0.36, out)
     case 3: {
       // Glide from one project's cluster to the next as its chapter scrolls by.
       const n = SHOWCASE.length

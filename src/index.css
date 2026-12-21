@@ -347,6 +347,9 @@ html.has-cursor textarea {
 /* Hero overlays text on the 3D scene only when the window is both large and landscape. */
 @custom-variant wide (@media (min-width: 1024px) and (min-aspect-ratio: 11/10));
 
+/* Pinned, scroll-stepped sections only when the window is large and tall enough to hold them */
+@custom-variant pin (@media (min-width: 1024px) and (min-height: 520px));
+
 @keyframes galleryprogress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
