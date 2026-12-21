@@ -89,7 +89,7 @@ The world is a separate lazy chunk. Before the first frame, it builds the studio
 
 ## Design system
 
-- **Type:** Doto (`.font-dot`, a dot-matrix face) for display headings, Archivo for text, JetBrains Mono for HUD labels.
+- **Type:** Space Grotesk for headings (`.heading` for large headings with balanced wrapping, `.font-display` elsewhere), Inter for text, JetBrains Mono for small HUD labels. Accent words use `.text-gradient`.
 - **Colours:** tokens in `src/index.css`. The logo keeps its silver and red. The aurora colours (`rose`, `violet`, `azure`, `mint`) light everything else, and the 3D world uses the same palette (`AURORA` in `materials.jsx`).
 - **HUD details:** `.bracket` (corner brackets), `SectionLabel`, the journey rail and the station read-out (`JourneyHud.jsx`).
 - **Headline accents:** give a `RevealWords` part `accent: true` to paint its words with the brand gradient.
