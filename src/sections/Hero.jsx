@@ -40,12 +40,10 @@ export default function Hero({ ready }) {
             play={ready}
             delay={0.5}
             stagger={0.06}
-            className="font-dot text-[clamp(2.6rem,6vw,6.4rem)]"
+            className="heading text-[clamp(2.75rem,6.2vw,6.25rem)]"
             parts={[
-              { text: 'Turning', break: true },
-              { text: 'Ideas Into', break: true },
-              { text: 'Digital', break: true },
-              { text: 'Reality.', accent: true },
+              { text: 'Turning Ideas Into' },
+              { text: 'Digital Reality.', accent: true },
             ]}
           />
         </div>

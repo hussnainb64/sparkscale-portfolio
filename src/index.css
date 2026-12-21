@@ -22,8 +22,9 @@
   /* Single-colour accent for small marks (indices, dots, focus) */
   --color-glow: #b4a6ff;
 
-  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  /* Inter for text, Space Grotesk for headings, JetBrains Mono for small HUD labels */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -51,6 +52,7 @@ html.lenis body {
 
 body {
   font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
   overflow-x: clip;
   min-height: 100vh;
 }
@@ -66,24 +68,24 @@ body {
   border-radius: 6px;
 }
 
-/* Display type: slightly expanded Archivo */
-.font-display {
-  font-family: var(--font-sans);
-  font-stretch: 112%;
-  font-variation-settings: 'wdth' 112;
-  letter-spacing: -0.035em;
+/* In the components layer so Tailwind utilities (tracking-*, leading-*, font-*) can still adjust them */
+@layer components {
+  /* Headings: Space Grotesk, tight but smooth */
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  
+  /* Large section and hero headings: bold, balanced natural wrapping, no forced breaks */
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-wrap: balance;
+  }
 }
 
-/* Spatial display type: a dot-matrix face, like light on an LED wall */
-.font-dot {
-  font-family: 'Doto', 'JetBrains Mono', ui-monospace, monospace;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.92;
-  /* No shadow: stacked over hundreds of dots it reads as a dark box */
-  text-shadow: none;
-}
 
 /* Corner brackets: a HUD frame without a box */
 .bracket {
@@ -105,12 +107,6 @@ body {
   text-shadow: 0 1px 18px rgb(5 6 11 / 0.85);
 }
 
-.font-serif-i {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
 
 /* Section container */
 .shell {
@@ -177,6 +173,16 @@ html.has-cursor textarea {
   padding-right: 0.08em;
   margin-right: -0.08em;
 }
+/* Subtle gradient for accent words in headings: violet to soft azure to mint */
+.text-gradient {
+  background: linear-gradient(100deg, #c9b8ff 0%, #93b8ff 48%, #86e2cb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* A shadow would show through the transparent glyphs and grey them out */
+  text-shadow: none;
+}
+
 .bg-aurora {
   background: var(--aurora);
 }

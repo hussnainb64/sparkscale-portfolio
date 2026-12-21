@@ -29,7 +29,7 @@ function Chapter({ project, spatial }) {
         <RevealWords
           as="h3"
           id={`${project.id}-title`}
-          className="mt-5 font-display text-[clamp(2.2rem,4.4vw,4rem)] font-semibold leading-[0.98]"
+          className="heading mt-5 text-[clamp(2.2rem,4.4vw,4rem)]"
           parts={project.title}
         />
         <FadeIn delay={0.08}>
@@ -98,8 +98,8 @@ function NextProject() {
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-glow">
               Project {String(projects.length + 1).padStart(2, '0')} — In the making
             </p>
-            <h3 id="next-title" className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-[1.05]">
-              This space is reserved for <span className="font-serif-i text-aurora text-[1.08em]">what&rsquo;s next.</span>
+            <h3 id="next-title" className="heading mt-3 text-[clamp(1.8rem,3.4vw,2.8rem)] leading-[1.08]">
+              This space is reserved for <span className="text-gradient">what&rsquo;s next.</span>
             </h3>
             <p className="mt-3 max-w-lg text-bone/65">New work is on the way. If you have an idea worth building, it could be the next project here.</p>
           </div>
@@ -133,8 +133,8 @@ export default function Projects() {
             <SectionLabel index="03">Projects</SectionLabel>
             <RevealWords
               id="projects-title"
-              className="font-dot text-[clamp(3rem,9vw,8.6rem)]"
-              parts={[{ text: 'Selected', break: true }, { text: 'Works.', accent: true }]}
+              className="heading text-[clamp(3rem,8vw,8rem)]"
+              parts={[{ text: 'Selected' }, { text: 'Works.', accent: true }]}
             />
           </div>
           <FadeIn delay={0.15} className="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/70">

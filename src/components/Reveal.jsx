@@ -4,8 +4,8 @@ const ease = [0.16, 1, 0.3, 1]
 
 /**
  * Word-by-word masked reveal. `parts` lets a phrase be styled differently:
- * [{ text: 'Turning Ideas Into' }, { text: 'Digital Reality.', className: 'font-serif-i', accent: true }]
- * `accent` paints each word with the aurora gradient (set per word: background-clip on a
+ * [{ text: 'Turning Ideas Into' }, { text: 'Digital Reality.', accent: true }]
+ * `accent` paints each word with the subtle heading gradient (set per word: background-clip on a
  * parent doesn't survive the transformed children).
  */
 export function RevealWords({ parts, as: Tag = 'h2', id, className = '', delay = 0, play, stagger = 0.06 }) {
@@ -28,7 +28,7 @@ export function RevealWords({ parts, as: Tag = 'h2', id, className = '', delay =
               return (
                 <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">
                   <motion.span
-                    className={`inline-block will-change-transform ${part.accent ? 'text-aurora' : ''}`}
+                    className={`inline-block will-change-transform ${part.accent ? 'text-gradient' : ''}`}
                     variants={{
                       hidden: { y: '110%' },
                       show: { y: '0%', transition: { duration: 1, ease, delay: delay + i * stagger } },

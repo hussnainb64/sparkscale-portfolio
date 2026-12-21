@@ -89,7 +89,7 @@ export default function Contact() {
           <SectionLabel index="06">Contact</SectionLabel>
           <RevealWords
             id="contact-title"
-            className="font-dot text-[clamp(2.8rem,6.6vw,6.2rem)]"
+            className="heading text-[clamp(2.8rem,6vw,5.75rem)]"
             parts={[
               { text: 'Have an Idea?', break: true },
               { text: 'Let’s Build It.', accent: true },

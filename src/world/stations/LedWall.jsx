@@ -37,19 +37,19 @@ function rasterise(tech, cols, rows, ctx) {
     ctx.restore()
   } else {
     ctx.fillStyle = AURORA.violet
-    ctx.font = `800 ${Math.round(icon * 0.55)}px Archivo, sans-serif`
+    ctx.font = `700 ${Math.round(icon * 0.55)}px "Space Grotesk", Inter, sans-serif`
     ctx.textBaseline = 'middle'
     ctx.fillText(genericGlyph[tech.icon] ?? '•', ix, rows / 2)
   }
   ctx.fillStyle = '#f3f4f8'
   ctx.textBaseline = 'middle'
   let size = Math.round(rows * 0.36)
-  ctx.font = `800 ${size}px Archivo, sans-serif`
+  ctx.font = `700 ${size}px "Space Grotesk", Inter, sans-serif`
   const tx = ix + icon + cols * 0.06
   const maxW = cols - tx - cols * 0.04
   while (ctx.measureText(tech.name).width > maxW && size > 8) {
     size -= 1
-    ctx.font = `800 ${size}px Archivo, sans-serif`
+    ctx.font = `700 ${size}px "Space Grotesk", Inter, sans-serif`
   }
   ctx.fillText(tech.name, tx, rows / 2 + 1)
   const data = ctx.getImageData(0, 0, cols, rows).data

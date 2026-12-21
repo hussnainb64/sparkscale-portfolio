@@ -13,14 +13,14 @@ export default function About() {
         <SectionLabel index="01">About</SectionLabel>
         <RevealWords
           id="about-title"
-          className="font-dot text-[clamp(3rem,10vw,10rem)]"
-          parts={[{ text: 'Behind the', break: true }, { text: 'Scale.', accent: true }]}
+          className="heading max-w-5xl text-[clamp(3rem,8vw,8.5rem)]"
+          parts={[{ text: 'Behind the' }, { text: 'Scale.', accent: true }]}
         />
 
         <div className="mt-[38vh] grid max-w-[640px] gap-14 lg:mt-[48vh]">
           <FadeIn>
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-glow">The founder</p>
-            <p className="mt-4 text-2xl font-medium leading-snug text-bone sm:text-3xl">
+            <p className="mt-4 font-display text-2xl font-medium leading-snug text-bone sm:text-3xl">
               Hussnain Ali is a software developer and the founder of SparkScale.
             </p>
             <p className="mt-5 max-w-md leading-relaxed text-bone/70">
@@ -37,7 +37,7 @@ export default function About() {
                 <FadeIn as="li" key={p.title} delay={0.05 * i} y={14} className="group border-t border-white/10 last:border-b">
                   <div className="grid grid-cols-[3rem_1fr] gap-x-4 py-5 sm:grid-cols-[3rem_14rem_1fr]">
                     <span className="font-mono text-xs text-mute transition-colors group-hover:text-glow">0{i + 1}</span>
-                    <h3 className="font-medium text-bone">{p.title}</h3>
+                    <h3 className="font-display font-medium text-bone">{p.title}</h3>
                     <p className="col-start-2 mt-1 text-sm leading-relaxed text-bone/60 sm:col-start-3 sm:mt-0">{p.text}</p>
                   </div>
                 </FadeIn>

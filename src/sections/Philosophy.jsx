@@ -21,7 +21,7 @@ export default function Philosophy() {
           <SectionLabel index="05">Philosophy</SectionLabel>
           <RevealWords
             id="philosophy-title"
-            className="max-w-3xl font-dot text-[clamp(2.4rem,5.4vw,5rem)]"
+            className="heading max-w-4xl text-[clamp(2.4rem,5vw,4.75rem)]"
             parts={[
               { text: 'Not Just Code.', break: true },
               { text: 'Solutions That Matter.', accent: true },
@@ -40,8 +40,8 @@ export default function Philosophy() {
               transition={{ duration: 0.7, ease }}
               className="absolute bottom-0 left-0 max-w-[560px]"
             >
-              <span className="font-dot text-[8rem] leading-none text-aurora">{p.number}</span>
-              <h3 className="mt-2 font-display text-5xl font-semibold leading-none">{p.title}</h3>
+              <span className="font-display font-semibold leading-none tracking-[-0.06em] text-gradient text-[7.5rem]">{p.number}</span>
+              <h3 className="mt-4 font-display text-5xl font-semibold leading-none">{p.title}</h3>
               <p className="mt-5 text-xl leading-relaxed text-bone/70">{p.text}</p>
             </motion.div>
           </AnimatePresence>
@@ -58,8 +58,8 @@ export default function Philosophy() {
         <ol className="mt-16 space-y-14 lg:sr-only">
           {philosophy.map((x) => (
             <li key={x.number}>
-              <span className="font-dot text-7xl text-aurora">{x.number}</span>
-              <h3 className="mt-2 font-display text-3xl font-semibold">{x.title}</h3>
+              <span className="font-display font-semibold leading-none tracking-[-0.06em] text-gradient text-7xl">{x.number}</span>
+              <h3 className="mt-4 font-display text-3xl font-semibold">{x.title}</h3>
               <p className="mt-3 text-lg leading-relaxed text-bone/70">{x.text}</p>
             </li>
           ))}

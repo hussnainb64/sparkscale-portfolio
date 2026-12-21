@@ -194,8 +194,8 @@ export default function Skills() {
         <SectionLabel index="04">Skills</SectionLabel>
         <RevealWords
           id="skills-title"
-          className="max-w-5xl font-dot text-[clamp(2.6rem,6.4vw,6rem)]"
-          parts={[{ text: 'Technologies Behind', break: true }, { text: 'The Work.', accent: true }]}
+          className="heading max-w-5xl text-[clamp(2.6rem,6vw,5.75rem)]"
+          parts={[{ text: 'Technologies Behind' }, { text: 'The Work.', accent: true }]}
         />
 
         {live ? (

@@ -45,7 +45,7 @@ function Slab({ service, index, quality, stateRef }) {
           ctx.font = '500 34px "JetBrains Mono", monospace'
           ctx.fillText(`0${index + 1}`, 40, 70)
           ctx.fillStyle = 'rgba(243,244,248,0.95)'
-          ctx.font = '700 64px Archivo, sans-serif'
+          ctx.font = '600 64px "Space Grotesk", Inter, sans-serif'
           wrap(ctx, service.title, 40, h - 190, w - 80, 70)
           ctx.fillStyle = 'rgba(243,244,248,0.35)'
           ctx.fillRect(40, h - 70, w - 80, 2)

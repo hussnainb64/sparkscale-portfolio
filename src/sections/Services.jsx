@@ -37,7 +37,7 @@ export default function Services() {
             <SectionLabel index="02">Services</SectionLabel>
             <RevealWords
               id="services-title"
-              className="font-dot text-[clamp(2.6rem,6vw,5.4rem)]"
+              className="heading text-[clamp(2.6rem,5.6vw,5.2rem)]"
               parts={[{ text: 'What I' }, { text: 'Build.', accent: true }]}
             />
           </div>
@@ -58,10 +58,10 @@ export default function Services() {
               className="absolute left-0 top-1/2 max-w-[460px] -translate-y-1/2"
             >
               <div className="flex items-end gap-3">
-                <span className="font-dot text-[9rem] text-aurora">0{active + 1}</span>
+                <span className="font-display font-semibold leading-none tracking-[-0.06em] text-gradient text-[8.5rem]">0{active + 1}</span>
                 <span className="mb-5 font-mono text-sm text-mute">/ 0{N}</span>
               </div>
-              <h3 className="mt-2 font-display text-4xl font-semibold leading-tight">{s.title}</h3>
+              <h3 className="mt-4 font-display text-4xl font-semibold leading-tight">{s.title}</h3>
               <Items items={s.items} />
             </motion.div>
           </AnimatePresence>
@@ -93,7 +93,7 @@ export default function Services() {
         <ol className="mt-14 space-y-4 lg:sr-only">
           {services.map((sv, i) => (
             <li key={sv.title} className="bracket bg-ink/55 p-6 backdrop-blur-md">
-              <span className="font-dot text-5xl text-aurora">0{i + 1}</span>
+              <span className="font-display font-semibold leading-none tracking-[-0.06em] text-gradient text-5xl">0{i + 1}</span>
               <h3 className="mt-3 font-display text-2xl font-semibold">{sv.title}</h3>
               <Items items={sv.items} />
             </li>

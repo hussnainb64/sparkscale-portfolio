@@ -116,8 +116,8 @@ export default function Navbar({ show }) {
                     <span className="flex items-baseline gap-5">
                       <span className="font-mono text-xs text-glow">0{i + 1}</span>
                       <span
-                        className={`font-dot text-[clamp(2.4rem,7vw,5.4rem)] transition-colors duration-300 ${
-                          active === id ? 'text-aurora' : 'text-bone/75 group-hover:text-bone'
+                        className={`font-display text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[1.05] tracking-[-0.045em] transition-colors duration-300 ${
+                          active === id ? 'text-gradient' : 'text-bone/75 group-hover:text-bone'
                         }`}
                       >
                         {label}

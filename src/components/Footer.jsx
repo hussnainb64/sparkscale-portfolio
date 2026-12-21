@@ -25,7 +25,7 @@ export default function Footer() {
               <LogoMark size={52} />
               <span className="font-display text-xl font-semibold uppercase tracking-[0.22em]">{brand.name}</span>
             </a>
-            <p className="mt-6 max-w-xs font-serif-i text-2xl leading-snug text-bone/90">{brand.tagline}</p>
+            <p className="mt-6 max-w-xs font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-bone/90">{brand.tagline}</p>
           </div>
 
           <nav aria-label="Footer">
@@ -59,7 +59,7 @@ export default function Footer() {
         </div>
 
         <div aria-hidden className="pointer-events-none mt-20 select-none overflow-hidden">
-          <div className="font-dot whitespace-nowrap text-center text-[min(15vw,220px)] leading-[0.8] text-aurora opacity-80">
+          <div className="whitespace-nowrap text-center font-display text-[min(16.5vw,236px)] font-bold leading-[0.85] tracking-[-0.06em] text-gradient opacity-70">
             SparkScale
           </div>
         </div>
