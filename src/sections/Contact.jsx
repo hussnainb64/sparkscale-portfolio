@@ -7,7 +7,6 @@ import Magnetic from '../components/Magnetic'
 import EmailLink from '../components/EmailLink'
 import { brand } from '../data/site'
 import { openEmail, setDraft } from '../lib/email'
-import { Glow } from '../components/Aurora'
 
 const empty = { name: '', email: '', subject: '', message: '' }
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
@@ -84,30 +83,27 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden py-28 md:py-40">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-      <Glow tone="violet" alpha={0.22} className="-z-10 right-[-10vw] top-[10%] h-[70vw] w-[70vw] max-w-[1100px] max-h-[1100px]" />
-      <Glow tone="azure" alpha={0.12} className="-z-10 -left-[15vw] bottom-[-10%] h-[50vw] w-[50vw]" />
-      <div className="shell grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+    <section id="contact" aria-labelledby="contact-title" className="relative py-28 md:py-40">
+      <div className="shell over-world grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
         <div>
           <SectionLabel index="06">Contact</SectionLabel>
           <RevealWords
             id="contact-title"
-            className="font-display text-[clamp(2.5rem,6.2vw,5.4rem)] font-semibold leading-[0.95]"
+            className="font-dot text-[clamp(2.8rem,6.6vw,6.2rem)]"
             parts={[
               { text: 'Have an Idea?', break: true },
-              { text: 'Let’s Build It.', className: 'font-serif-i text-[1.08em]', accent: true },
+              { text: 'Let’s Build It.', accent: true },
             ]}
           />
           <FadeIn delay={0.1}>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-mute">
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-bone/70">
               Every great digital product starts with a conversation. Tell me what you&rsquo;re planning, and let&rsquo;s turn it into
               something real.
             </p>
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <dl className="glass mt-12 overflow-hidden rounded-2xl px-5">
+            <dl className="bracket mt-12 bg-ink/40 px-5 backdrop-blur-md">
               {details.map((d) => (
                 <div key={d.k} className="flex items-center justify-between gap-6 border-b border-white/[0.06] py-4 last:border-b-0">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">{d.k}</dt>
@@ -150,7 +146,7 @@ export default function Contact() {
               e.preventDefault()
               submit()
             }}
-            className="edge edge-soft glass glass-blur relative rounded-[28px] p-6 sm:p-10"
+            className="edge edge-on glass glass-blur relative rounded-[28px] bg-ink/55 p-6 sm:p-10"
             aria-describedby="form-note"
           >
             <div className="grid gap-7 sm:grid-cols-2">

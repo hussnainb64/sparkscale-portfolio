@@ -68,9 +68,10 @@ export function FadeIn({ children, delay = 0, y = 28, className = '', as = 'div'
 export function SectionLabel({ index, children }) {
   return (
     <FadeIn y={12} className="mb-6 flex">
-      <span className="glass inline-flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-4 font-mono text-[10px] uppercase tracking-[0.25em] text-mute sm:text-[11px]">
-        <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-glow">{index}</span>
-        <span className="text-bone/80">{children}</span>
+      <span className="bracket inline-flex items-center gap-3 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.25em] sm:text-[11px]">
+        <span className="text-glow">{index}</span>
+        <span className="h-px w-6 bg-white/25" aria-hidden />
+        <span className="text-bone/85">{children}</span>
       </span>
     </FadeIn>
   )

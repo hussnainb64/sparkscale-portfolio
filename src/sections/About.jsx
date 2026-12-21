@@ -1,95 +1,49 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import { Move3d } from 'lucide-react'
 import { FadeIn, RevealWords, SectionLabel } from '../components/Reveal'
 import { aboutPoints } from '../data/site'
-import { useInView, useIsMobile, useReducedMotion } from '../hooks/useMedia'
-import SceneBoundary from '../components/SceneBoundary'
-import { LogoMark } from '../components/Logo'
-import { Glow } from '../components/Aurora'
 
-const AboutScene = lazy(() => import('../three/AboutScene'))
-
+/*
+ * THE ENGINE. The camera hangs inside the reactor chamber while this copy scrolls
+ * past it: a statement up top, the working principles below as a HUD read-out.
+ */
 export default function About() {
-  const visualRef = useRef(null)
-  const near = useInView(visualRef, '400px')
-  const visible = useInView(visualRef, '0px')
-  const [mounted, setMounted] = useState(false)
-  const reduced = useReducedMotion()
-  const mobile = useIsMobile()
-
-  // Mount the WebGL scene only once the visitor approaches it.
-  useEffect(() => {
-    if (near) setMounted(true)
-  }, [near])
-
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-x-clip py-28 md:py-40">
-      <Glow tone="azure" alpha={0.14} className="-z-10 -left-[20vw] top-[10%] h-[70vw] w-[70vw] max-w-[1100px] max-h-[1100px]" />
-      <div className="shell grid items-start gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-        {/* Interactive visual */}
-        <FadeIn className="order-2 lg:sticky lg:top-28 lg:order-1">
-          <div
-            ref={visualRef}
-            className="edge edge-soft glass relative aspect-square w-full overflow-hidden rounded-[28px] hairline-grid"
-          >
-            {mounted && (
-              <SceneBoundary
-                fallback={
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <LogoMark size={200} />
-                  </div>
-                }
-              >
-                <Suspense fallback={null}>
-                  <AboutScene active={visible} reduced={reduced} mobile={mobile} />
-                </Suspense>
-              </SceneBoundary>
-            )}
-            <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-3/4 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(155_133_255/0.22),transparent)]" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between p-5 font-mono text-[10px] uppercase tracking-[0.22em] text-mute">
-              <span>Interface · Logic · Data</span>
-              <span className="flex items-center gap-2">
-                <Move3d className="h-3.5 w-3.5" aria-hidden /> Drag to rotate
-              </span>
-            </div>
-            <div className="pointer-events-none absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[0.22em] text-mute">
-              Fig. 01 — Full-stack
-            </div>
-          </div>
-        </FadeIn>
+    <section id="about" aria-labelledby="about-title" className="relative min-h-[190vh] py-28 md:py-36">
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-ink/80 via-ink/40 to-transparent lg:block" />
+      <div className="shell over-world relative">
+        <SectionLabel index="01">About</SectionLabel>
+        <RevealWords
+          id="about-title"
+          className="font-dot text-[clamp(3rem,10vw,10rem)]"
+          parts={[{ text: 'Behind the', break: true }, { text: 'Scale.', accent: true }]}
+        />
 
-        {/* Copy */}
-        <div className="order-1 lg:order-2">
-          <SectionLabel index="01">About</SectionLabel>
-          <RevealWords
-            id="about-title"
-            className="font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95]"
-            parts={[{ text: 'Behind the' }, { text: 'Scale.', className: 'font-serif-i text-[1.08em]', accent: true }]}
-          />
-          <FadeIn delay={0.1}>
-            <p className="mt-8 text-lg leading-relaxed text-bone/90">
+        <div className="mt-[38vh] grid max-w-[640px] gap-14 lg:mt-[48vh]">
+          <FadeIn>
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-glow">The founder</p>
+            <p className="mt-4 text-2xl font-medium leading-snug text-bone sm:text-3xl">
               Hussnain Ali is a software developer and the founder of SparkScale.
             </p>
-            <p className="mt-4 leading-relaxed text-mute">
+            <p className="mt-5 max-w-md leading-relaxed text-bone/70">
               I&rsquo;m passionate about transforming complex ideas into practical digital products. From business management
               platforms to modern web applications, I focus on creating solutions that combine functionality, performance, and
               exceptional user experience.
             </p>
           </FadeIn>
 
-          <ul className="mt-10 space-y-2.5">
-            {aboutPoints.map((p, i) => (
-              <FadeIn as="li" key={p.title} delay={0.05 * i} y={16} className="group">
-                <div className="edge glass flex gap-5 rounded-2xl px-5 py-4 transition-colors duration-500 hover:bg-white/[0.04]">
-                  <span className="pt-1 font-mono text-[11px] text-glow">0{i + 1}</span>
-                  <div>
-                    <h3 className="font-medium text-bone transition-transform duration-500 group-hover:translate-x-1">{p.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-mute">{p.text}</p>
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-glow">How the engine runs</p>
+            <ol className="mt-4">
+              {aboutPoints.map((p, i) => (
+                <FadeIn as="li" key={p.title} delay={0.05 * i} y={14} className="group border-t border-white/10 last:border-b">
+                  <div className="grid grid-cols-[3rem_1fr] gap-x-4 py-5 sm:grid-cols-[3rem_14rem_1fr]">
+                    <span className="font-mono text-xs text-mute transition-colors group-hover:text-glow">0{i + 1}</span>
+                    <h3 className="font-medium text-bone">{p.title}</h3>
+                    <p className="col-start-2 mt-1 text-sm leading-relaxed text-bone/60 sm:col-start-3 sm:mt-0">{p.text}</p>
                   </div>
-                </div>
-              </FadeIn>
-            ))}
-          </ul>
+                </FadeIn>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

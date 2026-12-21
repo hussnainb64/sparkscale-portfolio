@@ -1,0 +1,51 @@
+// Brand icons for the technologies list. Named imports keep the bundle to these icons only.
+import {
+  siReact,
+  siJavascript,
+  siTypescript,
+  siNodedotjs,
+  siExpress,
+  siMongodb,
+  siMysql,
+  siPrisma,
+  siTailwindcss,
+  siHtml5,
+  siCss,
+  siGit,
+  siGithub,
+  siThreedotjs,
+  siElectron,
+  siPostgresql,
+  siZod,
+  siMongoose,
+  siJsonwebtokens,
+  siLeaflet,
+  siAxios,
+} from 'simple-icons'
+
+export const brandIcons = {
+  siReact,
+  siJavascript,
+  siTypescript,
+  siNodedotjs,
+  siExpress,
+  siMongodb,
+  siMysql,
+  siPrisma,
+  siTailwindcss,
+  siHtml5,
+  siCss,
+  siGit,
+  siGithub,
+  siThreedotjs,
+  siElectron,
+  siPostgresql,
+  siZod,
+  siMongoose,
+  siJsonwebtokens,
+  siLeaflet,
+  siAxios,
+}
+
+/** Tools without a brand icon use a generic glyph (lucide in the page, text on the LED wall). */
+export const genericGlyph = { rest: '{ }', ai: 'AI', pdf: 'PDF' }

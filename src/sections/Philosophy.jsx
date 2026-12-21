@@ -1,80 +1,69 @@
-import { useEffect, useRef } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { RevealWords, SectionLabel } from '../components/Reveal'
 import { philosophy } from '../data/site'
-import { gsap } from '../lib/scroll'
-import { useReducedMotion } from '../hooks/useMedia'
-import { Glow } from '../components/Aurora'
+import { stepOf, useJourney } from '../world/journey'
 
+const ease = [0.16, 1, 0.3, 1]
+const N = philosophy.length
+
+/*
+ * PRINCIPLES. Three principles, three bars of the mark: on large screens the section
+ * pins and each principle lights its pillar in the 3D world. Smaller screens stack them.
+ */
 export default function Philosophy() {
-  const root = useRef(null)
-  const reduced = useReducedMotion()
-
-  useEffect(() => {
-    if (reduced) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('[data-phil]').forEach((block) => {
-        const st = { trigger: block, start: 'top 85%', end: 'top 25%', scrub: 0.6 }
-        gsap.fromTo(block.querySelector('[data-line]'), { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: st })
-        gsap.fromTo(
-          block.querySelector('[data-fill]'),
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: st },
-        )
-        gsap.fromTo(block.querySelector('[data-num]'), { xPercent: -8 }, { xPercent: 0, ease: 'none', scrollTrigger: st })
-        gsap.fromTo(
-          block.querySelectorAll('[data-copy]'),
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.1, ease: 'power2.out', scrollTrigger: { ...st, end: 'top 45%' } },
-        )
-      })
-    }, root)
-    return () => ctx.revert()
-  }, [reduced])
+  const active = useJourney(stepOf('philosophy', N))
+  const p = philosophy[active]
 
   return (
-    <section ref={root} aria-labelledby="philosophy-title" className="relative isolate overflow-hidden py-28 md:py-40">
-      <Glow tone="rose" alpha={0.1} className="-z-10 -left-[15vw] top-[35%] h-[55vw] w-[55vw]" />
-      <Glow tone="mint" alpha={0.08} className="-z-10 -right-[15vw] bottom-[5%] h-[50vw] w-[50vw]" />
-      <div className="shell">
-        <SectionLabel index="05">Philosophy</SectionLabel>
-        <RevealWords
-          id="philosophy-title"
-          className="max-w-5xl font-display text-[clamp(2.5rem,6.4vw,5.6rem)] font-semibold leading-[0.95]"
-          parts={[
-            { text: 'Not Just Code.', break: true },
-            { text: 'Solutions That Matter.', className: 'font-serif-i text-[1.08em]', accent: true },
-          ]}
-        />
+    <section id="philosophy" aria-labelledby="philosophy-title" className="relative lg:h-[380vh]">
+      <div className="shell over-world py-28 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:py-24">
+        <div>
+          <SectionLabel index="05">Philosophy</SectionLabel>
+          <RevealWords
+            id="philosophy-title"
+            className="max-w-3xl font-dot text-[clamp(2.4rem,5.4vw,5rem)]"
+            parts={[
+              { text: 'Not Just Code.', break: true },
+              { text: 'Solutions That Matter.', accent: true },
+            ]}
+          />
+        </div>
 
-        <div className="mt-20 md:mt-28">
-          {philosophy.map((p) => (
-            <article key={p.number} data-phil className="relative py-12 md:py-16">
-              <div data-line className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-violet/70 via-azure/30 to-transparent" aria-hidden />
-              <div className="grid items-end gap-6 md:grid-cols-12 md:gap-10">
-                <div data-num className="relative md:col-span-5" aria-hidden>
-                  <span className="outline-num block font-display text-[clamp(6rem,17vw,15rem)] font-bold leading-[0.8]">
-                    {p.number}
-                  </span>
-                  <span
-                    data-fill
-                    className="absolute inset-0 block font-display text-[clamp(6rem,17vw,15rem)] font-bold leading-[0.8] text-aurora"
-                  >
-                    {p.number}
-                  </span>
-                </div>
-                <div className="md:col-span-7 md:pb-4">
-                  <h3 data-copy className="font-display text-[clamp(2rem,4.4vw,3.8rem)] font-semibold leading-[1]">
-                    <span className="sr-only">{p.number} — </span>
-                    {p.title}
-                  </h3>
-                  <p data-copy className="mt-5 max-w-xl text-lg leading-relaxed text-mute md:text-xl">
-                    {p.text}
-                  </p>
-                </div>
-              </div>
-            </article>
+        {/* Pinned stage (large screens) */}
+        <div aria-hidden className="relative hidden h-[42vh] lg:block">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 40, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -30, filter: 'blur(8px)' }}
+              transition={{ duration: 0.7, ease }}
+              className="absolute bottom-0 left-0 max-w-[560px]"
+            >
+              <span className="font-dot text-[8rem] leading-none text-aurora">{p.number}</span>
+              <h3 className="mt-2 font-display text-5xl font-semibold leading-none">{p.title}</h3>
+              <p className="mt-5 text-xl leading-relaxed text-bone/70">{p.text}</p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <div aria-hidden className="hidden gap-3 lg:flex">
+          {philosophy.map((x, i) => (
+            <span key={x.number} className="h-px w-24 bg-white/15">
+              <span className={`block h-full origin-left bg-aurora transition-transform duration-700 ${i <= active ? 'scale-x-100' : 'scale-x-0'}`} />
+            </span>
           ))}
         </div>
+
+        {/* Full list: visible below large screens, kept for assistive tech above */}
+        <ol className="mt-16 space-y-14 lg:sr-only">
+          {philosophy.map((x) => (
+            <li key={x.number}>
+              <span className="font-dot text-7xl text-aurora">{x.number}</span>
+              <h3 className="mt-2 font-display text-3xl font-semibold">{x.title}</h3>
+              <p className="mt-3 text-lg leading-relaxed text-bone/70">{x.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

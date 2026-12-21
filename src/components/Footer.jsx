@@ -15,7 +15,7 @@ export default function Footer() {
   const socials = Object.entries(brand.socials).filter(([, url]) => url)
 
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-line bg-ink/60">
+    <footer className="relative z-10 overflow-hidden border-t border-white/10 bg-ink/70 backdrop-blur-md">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/60 to-transparent" />
       <Glow tone="violet" alpha={0.2} className="-bottom-1/2 left-1/2 h-[80vh] w-[120vw] -translate-x-1/2" />
       <div className="shell relative pb-10 pt-20">
@@ -59,7 +59,7 @@ export default function Footer() {
         </div>
 
         <div aria-hidden className="pointer-events-none mt-20 select-none overflow-hidden">
-          <div className="whitespace-nowrap text-center font-display text-[min(12.4vw,172px)] font-bold uppercase leading-[0.78] tracking-[-0.04em] bg-gradient-to-b from-white/[0.09] to-white/[0] bg-clip-text text-transparent">
+          <div className="font-dot whitespace-nowrap text-center text-[min(15vw,220px)] leading-[0.8] text-aurora opacity-80">
             SparkScale
           </div>
         </div>

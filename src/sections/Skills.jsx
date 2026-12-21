@@ -1,57 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import {
-  siReact,
-  siJavascript,
-  siTypescript,
-  siNodedotjs,
-  siExpress,
-  siMongodb,
-  siMysql,
-  siPrisma,
-  siTailwindcss,
-  siHtml5,
-  siCss,
-  siGit,
-  siGithub,
-  siThreedotjs,
-  siElectron,
-  siPostgresql,
-  siZod,
-  siMongoose,
-  siJsonwebtokens,
-  siLeaflet,
-  siAxios,
-} from 'simple-icons'
 import { Bot, FileText, Network } from 'lucide-react'
 import { FadeIn, RevealWords, SectionLabel } from '../components/Reveal'
 import { technologies } from '../data/site'
+import { brandIcons as icons } from '../data/techIcons'
 import { useReducedMotion } from '../hooks/useMedia'
-import { Glow } from '../components/Aurora'
-
-// Named imports keep the bundle to these icons only.
-const icons = {
-  siReact,
-  siJavascript,
-  siTypescript,
-  siNodedotjs,
-  siExpress,
-  siMongodb,
-  siMysql,
-  siPrisma,
-  siTailwindcss,
-  siHtml5,
-  siCss,
-  siGit,
-  siGithub,
-  siThreedotjs,
-  siElectron,
-  siPostgresql,
-  siZod,
-  siMongoose,
-  siJsonwebtokens,
-  siLeaflet,
-  siAxios,
-}
+import { journey, useJourney } from '../world/journey'
+import { useWorld } from '../world/mode'
 
 // Generic icons for tools without a brand icon.
 const lucide = { rest: Network, ai: Bot, pdf: FileText }
@@ -218,47 +172,91 @@ function TechSphere({ highlight, setHighlight }) {
   )
 }
 
+/*
+ * THE STACK. The technologies are a list you can point at; the 3D world renders the
+ * one you choose on a curved LED wall (and cycles through them on its own).
+ * Without WebGL the original drag-to-rotate sphere of glass tiles stands in.
+ */
 export default function Skills() {
+  const { live } = useWorld()
   const [highlight, setHighlight] = useState(null)
+  const auto = useJourney((j) => j.techAuto)
+  const shown = highlight ?? (live ? technologies[auto]?.name : null)
+
+  const pick = (name) => {
+    setHighlight(name)
+    journey.tech = name
+  }
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="relative isolate overflow-hidden py-28 md:py-40">
-      <Glow tone="violet" alpha={0.16} className="-z-10 right-[-10vw] top-[20%] h-[60vw] w-[60vw] max-w-[1000px] max-h-[1000px]" />
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-      <div className="shell">
+    <section id="skills" aria-labelledby="skills-title" className="relative min-h-[170vh] py-28 md:py-36">
+      <div className="shell over-world">
         <SectionLabel index="04">Skills</SectionLabel>
         <RevealWords
           id="skills-title"
-          className="max-w-4xl font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95]"
-          parts={[{ text: 'Technologies Behind' }, { text: 'The Work.', className: 'font-serif-i text-[1.08em]', accent: true }]}
+          className="max-w-5xl font-dot text-[clamp(2.6rem,6.4vw,6rem)]"
+          parts={[{ text: 'Technologies Behind', break: true }, { text: 'The Work.', accent: true }]}
         />
 
-        <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
-          <FadeIn>
-            <p className="max-w-md leading-relaxed text-mute">
-              The languages, frameworks and tools I use day to day to design, build and ship products. Drag the sphere to explore.
-            </p>
-            <ul className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+        {live ? (
+          <div className="mt-[48vh] lg:mt-[56vh]">
+            <FadeIn className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <p className="max-w-md leading-relaxed text-bone/70">
+                The languages, frameworks and tools I use day to day to design, build and ship products. Point at one to put it on the wall.
+              </p>
+              <p aria-live="polite" className="font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
+                On the wall: <span className="text-bone">{shown}</span>
+              </p>
+            </FadeIn>
+            <ul className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-white/[0.07] bg-white/[0.07] sm:grid-cols-3 lg:grid-cols-6">
               {technologies.map((t) => (
-                <li
-                  key={t.name}
-                  onPointerEnter={() => setHighlight(t.name)}
-                  onPointerLeave={() => setHighlight(null)}
-                  className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors duration-300 ${
-                    highlight === t.name ? 'border-violet/40 bg-violet/10 text-bone' : 'border-white/[0.06] bg-white/[0.02] text-mute'
-                  }`}
-                >
-                  <TechIcon icon={t.icon} className={`h-4 w-4 shrink-0 ${highlight === t.name ? 'text-glow' : ''}`} />
-                  {t.name}
+                <li key={t.name} className="bg-ink/85">
+                  <button
+                    type="button"
+                    onPointerEnter={() => pick(t.name)}
+                    onPointerLeave={() => pick(null)}
+                    onFocus={() => pick(t.name)}
+                    onBlur={() => pick(null)}
+                    onClick={() => pick(t.name)}
+                    aria-pressed={shown === t.name}
+                    className={`flex w-full items-center gap-3 px-4 py-4 text-left text-sm transition-colors duration-300 ${
+                      shown === t.name ? 'bg-white/[0.06] text-bone' : 'text-bone/60 hover:text-bone'
+                    }`}
+                  >
+                    <TechIcon icon={t.icon} className={`h-4 w-4 shrink-0 ${shown === t.name ? 'text-glow' : ''}`} />
+                    {t.name}
+                  </button>
                 </li>
               ))}
             </ul>
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
-            <TechSphere highlight={highlight} setHighlight={setHighlight} />
-          </FadeIn>
-        </div>
+          </div>
+        ) : (
+          <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
+            <FadeIn>
+              <p className="max-w-md leading-relaxed text-mute">
+                The languages, frameworks and tools I use day to day to design, build and ship products. Drag the sphere to explore.
+              </p>
+              <ul className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+                {technologies.map((t) => (
+                  <li
+                    key={t.name}
+                    onPointerEnter={() => setHighlight(t.name)}
+                    onPointerLeave={() => setHighlight(null)}
+                    className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors duration-300 ${
+                      highlight === t.name ? 'border-violet/40 bg-violet/10 text-bone' : 'border-white/[0.06] bg-white/[0.02] text-mute'
+                    }`}
+                  >
+                    <TechIcon icon={t.icon} className={`h-4 w-4 shrink-0 ${highlight === t.name ? 'text-glow' : ''}`} />
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <TechSphere highlight={highlight} setHighlight={setHighlight} />
+            </FadeIn>
+          </div>
+        )}
       </div>
     </section>
   )

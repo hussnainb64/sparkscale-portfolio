@@ -1,45 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
 import { brand, navLinks } from '../data/site'
 import { lockScroll, scrollToId } from '../lib/scroll'
+import { STATIONS, useJourney } from '../world/journey'
 import { LogoMark } from './Logo'
 import EmailLink from './EmailLink'
-import Button from './Button'
 import { Glow } from './Aurora'
 
+const ease = [0.16, 1, 0.3, 1]
+
+/**
+ * Minimal chrome: the mark on the left, one glass pill on the right — Menu and Contact.
+ * The menu opens a full-screen index of every section on all screen sizes.
+ */
 export default function Navbar({ show }) {
-  const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState('home')
   const [open, setOpen] = useState(false)
   const toggleRef = useRef(null)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Highlight the section occupying the middle of the viewport.
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    navLinks.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
-    })
-    return () => io.disconnect()
-  }, [show])
+  const activeIndex = useJourney((j) => j.active)
+  const active = STATIONS[activeIndex]
 
   useEffect(() => {
     if (!open) return
     lockScroll(true)
+    // Move focus into the dialog once it has mounted.
+    const raf = requestAnimationFrame(() => document.querySelector('#site-menu a')?.focus({ preventScroll: true }))
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', onKey)
     return () => {
+      cancelAnimationFrame(raf)
       lockScroll(false)
       window.removeEventListener('keydown', onKey)
       toggleRef.current?.focus()
@@ -56,73 +44,43 @@ export default function Navbar({ show }) {
   return (
     <>
       <motion.header
-        initial={{ y: -40, opacity: 0 }}
+        initial={{ y: -30, opacity: 0 }}
         animate={show ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
+        transition={{ duration: 1, ease, delay: 0.3 }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5"
       >
-        <nav
-          aria-label="Primary"
-          className={`mx-auto flex max-w-[1360px] items-center justify-between rounded-full border py-2 pl-3 pr-2 transition-all duration-500 sm:pl-4 ${
-            scrolled ? 'edge edge-soft glass glass-blur border-white/10 bg-ink/80' : 'border-transparent bg-transparent'
-          }`}
-        >
-          <a href="#home" onClick={go('home')} className="flex items-center gap-2.5" aria-label="SparkScale — back to top">
-            <LogoMark size={34} />
-            <span className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] sm:text-[15px] sm:tracking-[0.2em]">{brand.name}</span>
+        {/* Soft fade so copy scrolling underneath never collides with the mark */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-ink/85 via-ink/40 to-transparent" />
+        <nav aria-label="Primary" className="flex items-center justify-between">
+          <a href="#home" onClick={go('home')} className="pointer-events-auto flex items-center gap-2.5" aria-label="SparkScale — back to top">
+            <LogoMark size={36} />
+            <span className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] sm:text-[14px]">{brand.name}</span>
           </a>
 
-          <ul className="hidden items-center gap-1 lg:flex">
-            {navLinks.map(({ id, label }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  onClick={go(id)}
-                  aria-current={active === id ? 'true' : undefined}
-                  className={`group relative isolate block rounded-full px-4 py-2 text-[13px] tracking-wide transition-colors duration-300 ${
-                    active === id ? 'text-bone' : 'text-mute hover:text-bone'
-                  }`}
-                >
-                  <span className="relative block overflow-hidden">
-                    <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
-                      {label}
-                    </span>
-                    <span aria-hidden className="absolute inset-0 translate-y-full text-bone transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0">
-                      {label}
-                    </span>
-                  </span>
-                  {active === id && (
-                    <motion.span
-                      layoutId="nav-active"
-                      aria-hidden
-                      className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-white/[0.06]"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    >
-                      <span className="absolute -bottom-px left-1/2 h-px w-6 -translate-x-1/2 bg-aurora" />
-                    </motion.span>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:block">
-              <Button as="a" href="#contact" onClick={go('contact')} variant="small">
-                Let&rsquo;s Talk
-              </Button>
-            </div>
+          <div className="edge edge-soft glass glass-blur pointer-events-auto flex items-center rounded-full bg-ink/60 p-1 font-mono text-[11px] uppercase tracking-[0.2em]">
             <button
               ref={toggleRef}
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              className="glass inline-flex h-11 w-11 items-center justify-center rounded-full text-bone lg:hidden"
+              aria-controls="site-menu"
+              className="flex h-10 items-center gap-2.5 rounded-full px-4 text-bone transition-colors hover:bg-white/[0.07]"
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <span className="relative flex h-2.5 w-3.5 flex-col justify-between" aria-hidden>
+                <span className={`h-px w-full bg-current transition-transform duration-500 ${open ? 'translate-y-[4.5px] rotate-45' : ''}`} />
+                <span className={`h-px w-full bg-current transition-transform duration-500 ${open ? '-translate-y-[4.5px] -rotate-45' : ''}`} />
+              </span>
+              {open ? 'Close' : 'Menu'}
             </button>
+            <span aria-hidden className="mx-1 hidden h-px w-8 bg-gradient-to-r from-white/10 via-white/40 to-white/10 sm:block" />
+            <a
+              href="#contact"
+              onClick={go('contact')}
+              data-cursor="accent"
+              className="flex h-10 items-center rounded-full bg-bone px-4 text-ink transition-shadow hover:shadow-[0_0_30px_-4px_rgb(155_133_255/0.8)]"
+            >
+              Contact
+            </a>
           </div>
         </nav>
       </motion.header>
@@ -130,44 +88,56 @@ export default function Navbar({ show }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            id="mobile-menu"
+            id="site-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="glass-blur fixed inset-0 z-40 flex flex-col overflow-hidden bg-ink/90 px-6 pb-10 pt-28 lg:hidden"
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            className="glass-blur fixed inset-0 z-40 flex flex-col overflow-hidden bg-ink/85 px-6 pb-10 pt-28 sm:px-12"
+            initial={{ clipPath: 'circle(0% at calc(100% - 90px) 44px)' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 90px) 44px)' }}
+            exit={{ clipPath: 'circle(0% at calc(100% - 90px) 44px)', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
+            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           >
-            <Glow tone="violet" alpha={0.3} className="-right-1/3 -top-1/4 h-[80vw] w-[80vw]" />
-            <Glow tone="mint" alpha={0.14} className="-bottom-1/4 -left-1/3 h-[90vw] w-[90vw]" />
-            <ul className="relative flex flex-1 flex-col justify-center gap-1">
+            <Glow tone="violet" alpha={0.3} className="-right-1/4 -top-1/4 h-[90vmax] w-[90vmax]" />
+            <Glow tone="mint" alpha={0.12} className="-bottom-1/3 -left-1/4 h-[80vmax] w-[80vmax]" />
+            <ul className="relative mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center">
               {navLinks.map(({ id, label }, i) => (
-                <li key={id} className="overflow-hidden">
+                <li key={id} className="overflow-hidden border-b border-white/[0.06]">
                   <motion.a
                     href={`#${id}`}
                     onClick={go(id)}
-                    autoFocus={i === 0}
-                    className="flex items-baseline gap-4 py-2 font-display text-[clamp(2.4rem,11vw,4rem)] font-medium leading-none"
+                    aria-current={active === id ? 'true' : undefined}
+                    className="group flex items-baseline justify-between gap-6 py-3 sm:py-4"
                     initial={{ y: '100%' }}
                     animate={{ y: 0 }}
-                    exit={{ y: '100%' }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 + i * 0.05 }}
+                    exit={{ y: '100%', transition: { duration: 0.3 } }}
+                    transition={{ duration: 0.8, ease, delay: 0.2 + i * 0.05 }}
                   >
-                    <span className="font-mono text-xs text-glow">0{i + 1}</span>
-                    <span className={active === id ? 'text-aurora' : 'text-bone/70'}>{label}</span>
+                    <span className="flex items-baseline gap-5">
+                      <span className="font-mono text-xs text-glow">0{i + 1}</span>
+                      <span
+                        className={`font-dot text-[clamp(2.4rem,7vw,5.4rem)] transition-colors duration-300 ${
+                          active === id ? 'text-aurora' : 'text-bone/75 group-hover:text-bone'
+                        }`}
+                      >
+                        {label}
+                      </span>
+                    </span>
+                    <span aria-hidden className="font-mono text-xl text-mute transition-transform duration-500 group-hover:translate-x-1 group-hover:text-bone">
+                      →
+                    </span>
                   </motion.a>
                 </li>
               ))}
             </ul>
             <motion.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { delay: 0.5 } }}
+              animate={{ opacity: 1, transition: { delay: 0.6 } }}
               exit={{ opacity: 0 }}
-              className="relative flex flex-col gap-4 border-t border-line pt-6 text-sm text-mute"
+              className="relative mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-4 pt-6 font-mono text-xs uppercase tracking-[0.2em] text-mute"
             >
-              <EmailLink className="text-bone">{brand.email}</EmailLink>
+              <span>{brand.tagline}</span>
+              <EmailLink className="normal-case tracking-normal text-bone hover:text-glow">{brand.email}</EmailLink>
             </motion.div>
           </motion.div>
         )}

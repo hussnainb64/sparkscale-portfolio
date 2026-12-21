@@ -74,6 +74,37 @@ body {
   letter-spacing: -0.035em;
 }
 
+/* Spatial display type: a dot-matrix face, like light on an LED wall */
+.font-dot {
+  font-family: 'Doto', 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  /* No shadow: stacked over hundreds of dots it reads as a dark box */
+  text-shadow: none;
+}
+
+/* Corner brackets: a HUD frame without a box */
+.bracket {
+  --c: rgb(243 244 248 / 0.45);
+  --s: 10px;
+  background:
+    linear-gradient(var(--c) 0 0) top left / var(--s) 1px no-repeat,
+    linear-gradient(var(--c) 0 0) top left / 1px var(--s) no-repeat,
+    linear-gradient(var(--c) 0 0) top right / var(--s) 1px no-repeat,
+    linear-gradient(var(--c) 0 0) top right / 1px var(--s) no-repeat,
+    linear-gradient(var(--c) 0 0) bottom left / var(--s) 1px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom left / 1px var(--s) no-repeat,
+    linear-gradient(var(--c) 0 0) bottom right / var(--s) 1px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom right / 1px var(--s) no-repeat;
+}
+
+/* Copy that sits over the 3D world keeps a soft shadow for contrast */
+.over-world {
+  text-shadow: 0 1px 18px rgb(5 6 11 / 0.85);
+}
+
 .font-serif-i {
   font-family: var(--font-serif);
   font-style: italic;

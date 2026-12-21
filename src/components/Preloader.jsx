@@ -25,7 +25,7 @@ export default function Preloader({ onDone, reduced }) {
 
     const minTime = reduced ? 400 : MIN_TIME
     const loop = (now) => {
-      const elapsed = now - start
+      const elapsed = Math.max(0, now - start)
       const target = ready || elapsed > MAX_TIME ? 100 : Math.min(88, (elapsed / minTime) * 80)
       value += (target - value) * 0.09
       if (target === 100 && value > 99.4) value = 100

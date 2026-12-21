@@ -37,6 +37,14 @@ export function scrollToId(id) {
   history.replaceState(null, '', id === 'home' ? location.pathname : `#${id}`)
 }
 
+export function scrollToY(y) {
+  if (lenis) lenis.scrollTo(y, { duration: 1.2 })
+  else {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' })
+  }
+}
+
 export function lockScroll(locked) {
   if (lenis) locked ? lenis.stop() : lenis.start()
   document.documentElement.style.overflow = locked ? 'hidden' : ''

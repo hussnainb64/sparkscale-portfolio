@@ -1,6 +1,6 @@
 # SparkScale — Hussnain Ali
 
-Portfolio site for SparkScale. Built with React, Vite, Tailwind CSS v4, Three.js, React Three Fiber, Drei, GSAP (ScrollTrigger), Framer Motion and Lenis.
+Portfolio site for SparkScale: a scroll-driven journey through a single 3D world. Built with React, Vite, Tailwind CSS v4, Three.js, React Three Fiber, Drei, Framer Motion, GSAP and Lenis.
 
 ## Run it
 
@@ -46,19 +46,57 @@ There is no backend or email service yet, so the form never claims to send anyth
 
 `public/brand/` holds the official SparkScale logo files, copied unchanged. `og-card-2.jpg` is the 1200×630 link-preview card for WhatsApp, LinkedIn and Facebook. Everything on it sits in the centre square, because WhatsApp shows a square thumbnail cropped from the middle. It is built around an exact vector trace of the mark; its source is `og-card.html` in the SparkScale Promo folder. The favicons (`favicon.ico`, `favicon-96.png`, `favicon-192.png`, `apple-touch-icon.png`, `icon-512.png`) are the official dark mark, re-framed so it fits inside a circle. The icons Google Search uses (`favicon.ico` at 48px, plus 96px and 192px) are multiples of 48px, which Google requires. The preloader animates an exact vector trace of the mark (`AnimatedMark` in `src/components/Logo.jsx`), measured from the original PNG, so the three bars and the star can move separately.
 
+## The 3D journey
+
+The whole page sits in front of one continuous WebGL world (`src/world/`). Every section is a station in it, and scrolling flies the camera from one to the next:
+
+| Section | Station | File |
+|---|---|---|
+| Home | **Origin**: the SparkScale mark (chrome bars, red star) inside an iridescent ring, with light filaments | `stations/Origin.jsx` |
+| About | **The Engine**: a reactor chamber with canopy rings, cables and a particle portal | `stations/Chamber.jsx` |
+| Services | **Capabilities**: six glass slabs on an arc that turns as you scroll | `stations/Monoliths.jsx` |
+| Projects | **Selected Works**: each project's real screenshots on floating panels; the page's screen tabs drive them | `stations/Screens.jsx` |
+| Skills | **The Stack**: a curved LED dot-matrix wall that shows the technology you point at | `stations/LedWall.jsx` |
+| Philosophy | **Principles**: three glass pillars (the logo's bars) that ignite one per principle | `stations/Pillars.jsx` |
+| Contact | Back to the Origin | `stations/Origin.jsx` |
+
+- `journey.js` measures the real section positions and turns the scroll position into a station index, plus each section's progress. The DOM and the world both read it.
+- `World.jsx` holds the camera rig (framing, flights between stations, pointer parallax), per-station fog and light colours, station culling, bloom, and the shader precompile step.
+- `materials.jsx` holds the shared glass, light cones, filaments, dust, and canvas text textures.
+- The canvas is fixed behind the page with `pointer-events: none`, so it never blocks clicks, selection or scrolling.
+
+**Adding a section:** add its id to `STATIONS` in `journey.js`, give it a position and a `pose` case in `World.jsx`, and wrap its scene in `<Station index={…}>`.
+
+### Quality tiers
+
+`tier.js` picks a tier from the GPU the browser reports. `PerformanceMonitor` steps down a tier if frames drop after a warm-up.
+
+- **high** (discrete GPUs, Apple silicon): reflective glass, mirror floors, bloom.
+- **mid** (integrated laptop GPUs): the same without mirror floors.
+- **low** (phones and tablets under 768px, software renderers): a lightweight fresnel glass shader, no bloom, fewer particles.
+
+To force a tier for testing, add `?tier=high`, `?tier=mid` or `?tier=low` to the URL.
+
+### Loading
+
+The world is a separate lazy chunk. Before the first frame, it builds the studio environment map, creates the fog, and compiles every station's shaders (scene and bloom passes) in parallel with `compileAsync`, while the canvas stays paused behind the preloader. Without that step, each station would stall the page the first time it scrolled into view. Shader error checking is turned off in production builds, because it makes the page wait for the GPU driver.
+
+### Fallbacks
+
+- **No WebGL, or the world fails:** the CSS aurora backdrop and the official mark show instead. Projects show the framed screenshot gallery, and Skills shows the drag-to-rotate sphere of glass tiles. All content and every feature still work.
+- **Reduced motion:** the camera cuts between stations instead of flying. Idle animation, parallax, smooth scrolling and the custom cursor are off.
+- **Narrow or portrait screens:** Services and Philosophy are stacked lists instead of pinned sequences, and Projects uses the framed gallery.
+
 ## Design system
 
-- **Colours** are tokens in `src/index.css` (`@theme`). The logo keeps its own silver and red; red (`spark`) is reserved for the mark and for form errors. The ambient "aurora" colours (`rose`, `violet`, `azure`, `mint`) light everything else, and `glow` is the single accent for small marks such as section numbers.
-- **Utilities:** `.glass` (translucent surface), `.glass-blur` (adds backdrop blur, used only where content scrolls behind), `.edge` (animated gradient border that lights on hover/focus; `.edge-on` keeps it lit, `.edge-soft` keeps it faint), `.text-aurora` / `.bg-aurora` (the brand gradient).
-- **Headline accents:** give a `RevealWords` part `accent: true` to paint its words with the gradient.
-- **Light:** `src/components/Aurora.jsx` has the fixed page backdrop and `Glow`, a soft pool of colour that each section places for depth. The 3D scenes take the same palette from `AURORA` in `src/three/shared.jsx`.
-- **Hero cards** (`src/sections/HeroCards.jsx`) take their text from `site.js`, so they update with the content. They only show on large landscape windows.
+- **Type:** Doto (`.font-dot`, a dot-matrix face) for display headings, Archivo for text, JetBrains Mono for HUD labels.
+- **Colours:** tokens in `src/index.css`. The logo keeps its silver and red. The aurora colours (`rose`, `violet`, `azure`, `mint`) light everything else, and the 3D world uses the same palette (`AURORA` in `materials.jsx`).
+- **HUD details:** `.bracket` (corner brackets), `SectionLabel`, the journey rail and the station read-out (`JourneyHud.jsx`).
+- **Headline accents:** give a `RevealWords` part `accent: true` to paint its words with the brand gradient.
 
 ## Performance and accessibility notes
 
-- The page backdrop and glows are plain CSS gradients that move with transforms only (no canvas, no blur filters). The gradient borders animate only while hovered or focused.
-
-- The 3D scenes are code-split and lazy-loaded. The About scene only mounts when you scroll near it, and both scenes stop rendering when off-screen.
-- The hero drops to lower resolution and turns off its contact shadow if the device can't hold its frame rate. Phones get fewer particles and no shadows.
-- If WebGL isn't available, the static logo is shown instead.
-- With `prefers-reduced-motion`, smooth scrolling, the custom cursor, parallax and scroll-scrubbed effects are all off, and the preloader is shortened.
+- On an Intel UHD 620 laptop (mid tier) the production build becomes interactive in about 4.5 s and holds about 60 fps at every station.
+- Copy that sits over the world has a soft shadow, and the About and Projects columns have a dark veil on large screens.
+- Pinned sections keep their full content in the page for screen readers and search engines. Only the visual stage is hidden from assistive tech.
+- The menu is a modal dialog: focus moves into it, Escape closes it, and focus returns to the toggle.
