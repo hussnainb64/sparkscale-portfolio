@@ -26,6 +26,7 @@ import { Bot, FileText, Network } from 'lucide-react'
 import { FadeIn, RevealWords, SectionLabel } from '../components/Reveal'
 import { technologies } from '../data/site'
 import { useReducedMotion } from '../hooks/useMedia'
+import { Glow } from '../components/Aurora'
 
 // Named imports keep the bundle to these icons only.
 const icons = {
@@ -189,9 +190,11 @@ function TechSphere({ highlight, setHighlight }) {
       className="relative mx-auto aspect-square w-full max-w-[560px] touch-pan-y select-none"
       data-cursor
     >
-      {/* Orbital guides */}
-      <div className="pointer-events-none absolute inset-[14%] rounded-full border border-white/[0.06]" />
-      <div className="pointer-events-none absolute inset-[30%] rounded-full border border-white/[0.04]" />
+      {/* Core light and orbital guides */}
+      <div className="pointer-events-none absolute inset-[18%] rounded-full bg-[radial-gradient(closest-side,rgb(155_133_255/0.28),rgb(90_168_255/0.08)_55%,transparent)]" />
+      <div className="pointer-events-none absolute inset-[14%] rounded-full border border-violet/15" />
+      <div className="pointer-events-none absolute inset-[30%] rounded-full border border-azure/10" />
+      <div className="pointer-events-none absolute inset-[4%] rounded-full border border-dashed border-white/[0.05]" />
 
       {technologies.map((t, i) => (
         <div
@@ -203,7 +206,7 @@ function TechSphere({ highlight, setHighlight }) {
         >
           <div
             className={`glass-tile group flex h-[68px] w-[68px] flex-col items-center justify-center gap-1 rounded-2xl text-bone transition-[border-color,color,transform] duration-300 sm:h-20 sm:w-20 ${
-              highlight === t.name ? '!border-spark text-spark scale-110' : ''
+              highlight === t.name ? '!border-violet/80 text-glow scale-110 shadow-[0_0_30px_-4px_rgb(155_133_255/0.7)]' : ''
             }`}
           >
             <TechIcon icon={t.icon} className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -219,13 +222,15 @@ export default function Skills() {
   const [highlight, setHighlight] = useState(null)
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="relative overflow-hidden border-t border-line bg-ink-2 py-28 md:py-40">
+    <section id="skills" aria-labelledby="skills-title" className="relative isolate overflow-hidden py-28 md:py-40">
+      <Glow tone="violet" alpha={0.16} className="-z-10 right-[-10vw] top-[20%] h-[60vw] w-[60vw] max-w-[1000px] max-h-[1000px]" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
       <div className="shell">
         <SectionLabel index="04">Skills</SectionLabel>
         <RevealWords
           id="skills-title"
           className="max-w-4xl font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95]"
-          parts={[{ text: 'Technologies Behind' }, { text: 'The Work.', className: 'font-serif-i text-spark text-[1.08em]' }]}
+          parts={[{ text: 'Technologies Behind' }, { text: 'The Work.', className: 'font-serif-i text-[1.08em]', accent: true }]}
         />
 
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
@@ -233,17 +238,17 @@ export default function Skills() {
             <p className="max-w-md leading-relaxed text-mute">
               The languages, frameworks and tools I use day to day to design, build and ship products. Drag the sphere to explore.
             </p>
-            <ul className="mt-10 grid grid-cols-2 border-t border-line sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
               {technologies.map((t) => (
                 <li
                   key={t.name}
                   onPointerEnter={() => setHighlight(t.name)}
                   onPointerLeave={() => setHighlight(null)}
-                  className={`flex items-center gap-3 border-b border-line py-3.5 pr-3 text-sm transition-colors duration-300 ${
-                    highlight === t.name ? 'text-bone' : 'text-mute'
+                  className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors duration-300 ${
+                    highlight === t.name ? 'border-violet/40 bg-violet/10 text-bone' : 'border-white/[0.06] bg-white/[0.02] text-mute'
                   }`}
                 >
-                  <TechIcon icon={t.icon} className={`h-4 w-4 shrink-0 ${highlight === t.name ? 'text-spark' : ''}`} />
+                  <TechIcon icon={t.icon} className={`h-4 w-4 shrink-0 ${highlight === t.name ? 'text-glow' : ''}`} />
                   {t.name}
                 </li>
               ))}

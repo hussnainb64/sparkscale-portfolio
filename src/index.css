@@ -1,15 +1,26 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #050505;
-  --color-ink-2: #0b0b0b;
-  --color-ink-3: #111111;
-  --color-bone: #f4f4f0;
-  --color-mute: #929292;
+  /* Surfaces: cool near-black so coloured light reads as light, not paint */
+  --color-ink: #05060b;
+  --color-ink-2: #090a13;
+  --color-ink-3: #0f111c;
+  --color-bone: #f3f4f8;
+  --color-mute: #989cb0;
+  --color-line: rgb(255 255 255 / 0.09);
+
+  /* Brand: the logo's own colours. Red is the spark — kept for the mark and errors. */
   --color-spark: #ef2929;
   --color-logo-bar: #dfe7e0;
   --color-logo-star: #e0231c;
-  --color-line: rgb(255 255 255 / 0.1);
+
+  /* Aurora: ambient light around the brand */
+  --color-rose: #ff6aa8;
+  --color-violet: #9b85ff;
+  --color-azure: #5aa8ff;
+  --color-mint: #43e6b5;
+  /* Single-colour accent for small marks (indices, dots, focus) */
+  --color-glow: #b4a6ff;
 
   --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
@@ -45,12 +56,12 @@ body {
 }
 
 ::selection {
-  background: var(--color-spark);
+  background: rgb(155 133 255 / 0.55);
   color: var(--color-bone);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-spark);
+  outline: 2px solid var(--color-glow);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -109,44 +120,175 @@ html.has-cursor textarea {
   cursor: text;
 }
 
+/* ---------- Aurora design language ---------- */
+
+/* The one brand gradient. Rose sits next to the logo's red star; mint closes it cool. */
+:root {
+  --aurora: linear-gradient(100deg, var(--color-rose) 0%, var(--color-violet) 36%, var(--color-azure) 70%, var(--color-mint) 100%);
+  --aurora-conic: conic-gradient(
+    from var(--edge-angle),
+    var(--color-violet),
+    var(--color-azure),
+    var(--color-mint),
+    var(--color-rose),
+    var(--color-violet)
+  );
+}
+
+.text-aurora {
+  background: var(--aurora);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aurora-pan 12s ease-in-out infinite alternate;
+  /* Italic glyphs overhang their box; keep the gradient from clipping them. */
+  padding-right: 0.08em;
+  margin-right: -0.08em;
+}
+.bg-aurora {
+  background: var(--aurora);
+}
+
+@keyframes aurora-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@layer components {
+  /* Glass surfaces. Backdrop blur only where something actually sits behind (nav, overlays). */
+  .glass {
+    background:
+      linear-gradient(160deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.012) 60%),
+      rgb(12 13 24 / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      0 30px 60px -32px rgb(0 0 0 / 0.85);
+  }
+  .glass-blur {
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+}
+
+/* Animated gradient edge. Add .edge to a rounded, positioned element; it lights on
+   hover/focus-within, or always with .edge-on. Paused while invisible. */
+@property --edge-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.edge {
+  position: relative;
+  isolation: isolate;
+}
+.edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--aurora-conic);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out-expo);
+  animation: edge-spin 5s linear infinite paused;
+  pointer-events: none;
+  z-index: 1;
+}
+.edge:hover::before,
+.edge:focus-within::before,
+.edge-on::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+.edge-soft::before {
+  opacity: 0.35;
+}
+@keyframes edge-spin {
+  to { --edge-angle: 360deg; }
+}
+
 /* Glass tile for the technology sphere */
 .glass-tile {
   background:
-    linear-gradient(145deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.02) 55%),
-    rgb(14 14 14 / 0.72);
+    linear-gradient(145deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 55%),
+    rgb(14 15 28 / 0.72);
   border: 1px solid rgb(255 255 255 / 0.12);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.12),
     0 10px 30px -12px rgb(0 0 0 / 0.8);
 }
 
-/* Form fields */
+/* Form fields: inset glass wells with a coloured focus ring */
 .field {
   width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--color-line);
-  padding: 0.9rem 0 0.8rem;
+  margin-top: 0.6rem;
+  background: rgb(255 255 255 / 0.03);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
   color: var(--color-bone);
   font-size: 1rem;
-  transition: border-color 0.3s;
-  border-radius: 0;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s;
 }
 .field::placeholder {
-  color: rgb(146 146 146 / 0.6);
+  color: rgb(152 156 176 / 0.55);
+}
+.field:hover {
+  border-color: rgb(255 255 255 / 0.14);
 }
 .field:focus {
   outline: none;
-  border-bottom-color: var(--color-bone);
+  background: rgb(155 133 255 / 0.05);
+  border-color: rgb(155 133 255 / 0.6);
+  box-shadow: 0 0 0 4px rgb(155 133 255 / 0.14);
 }
 .field[aria-invalid='true'] {
-  border-bottom-color: var(--color-spark);
+  border-color: rgb(239 41 41 / 0.7);
+  box-shadow: 0 0 0 4px rgb(239 41 41 / 0.12);
 }
 
 /* Outline numerals */
 .outline-num {
   color: transparent;
-  -webkit-text-stroke: 1px rgb(244 244 240 / 0.22);
+  -webkit-text-stroke: 1px rgb(243 244 248 / 0.2);
+}
+
+/* Ambient aurora behind the page: large soft gradients drifting on the compositor only. */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  animation: drift var(--dur, 30s) ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(var(--dx, 6vw), var(--dy, 4vh), 0) scale(1.12); }
+  100% { transform: translate3d(calc(var(--dx, 6vw) * -0.6), calc(var(--dy, 4vh) * 1.3), 0) scale(0.94); }
+}
+
+/* Gentle bob for floating cards */
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+/* Living status dot */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

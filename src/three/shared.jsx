@@ -52,15 +52,24 @@ export function StarMaterial() {
   )
 }
 
-/** Local studio lighting — rendered once into an env map, no HDR download. */
+/** Aurora palette shared with the CSS tokens in index.css. */
+export const AURORA = { violet: '#9b85ff', azure: '#5aa8ff', mint: '#43e6b5', rose: '#ff6aa8' }
+
+/**
+ * Local studio lighting — rendered once into an env map, no HDR download.
+ * Coloured side panels give the metal logo bars aurora reflections while their
+ * base colour stays the official one.
+ */
 export function StudioEnvironment({ accent = true }) {
   return (
     <Environment resolution={256} frames={1}>
-      <Lightformer form="rect" intensity={2.4} position={[0, 6, -6]} scale={[12, 4, 1]} />
-      <Lightformer form="rect" intensity={1.6} position={[-6, 1, 0]} rotation-y={Math.PI / 2} scale={[14, 0.6, 1]} />
-      <Lightformer form="rect" intensity={1.6} position={[6, 2, 1]} rotation-y={-Math.PI / 2} scale={[14, 0.6, 1]} />
+      <Lightformer form="rect" intensity={2} position={[0, 6, -6]} scale={[12, 4, 1]} />
+      <Lightformer form="rect" color={AURORA.violet} intensity={2.2} position={[-6, 1, 0]} rotation-y={Math.PI / 2} scale={[14, 0.7, 1]} />
+      <Lightformer form="rect" color={AURORA.azure} intensity={2.2} position={[6, 2, 1]} rotation-y={-Math.PI / 2} scale={[14, 0.7, 1]} />
       <Lightformer form="rect" intensity={0.8} position={[0, -4, 4]} rotation-x={-Math.PI / 2} scale={[10, 10, 1]} />
-      {accent && <Lightformer form="ring" color="#ef2929" intensity={2.2} position={[4, 3, 5]} scale={2} />}
+      <Lightformer form="rect" color={AURORA.mint} intensity={1.4} position={[-3, -3, 5]} rotation-x={-Math.PI / 3} scale={[8, 0.4, 1]} />
+      <Lightformer form="rect" color={AURORA.rose} intensity={1.2} position={[0, 2, -7]} scale={[6, 2, 1]} />
+      {accent && <Lightformer form="ring" color="#ef2929" intensity={2} position={[4, 3, 5]} scale={2} />}
     </Environment>
   )
 }
@@ -84,17 +93,22 @@ function getDotTexture() {
   return dotTexture
 }
 
-export function Particles({ count = 400, color = '#9a9a9a', size = 0.035, spread = [16, 10, 10], speed = 0.012, opacity = 0.6 }) {
+/** `palette` (array of colours) tints each particle; otherwise all use `color`. */
+export function Particles({ count = 400, color = '#9a9a9a', palette, size = 0.035, spread = [16, 10, 10], speed = 0.012, opacity = 0.6 }) {
   const ref = useRef()
-  const positions = useMemo(() => {
+  const [positions, colors] = useMemo(() => {
     const p = new Float32Array(count * 3)
+    const c = palette ? new Float32Array(count * 3) : null
+    const tints = palette?.map((h) => new THREE.Color(h))
     for (let i = 0; i < count; i++) {
       p[i * 3] = (Math.random() - 0.5) * spread[0]
       p[i * 3 + 1] = (Math.random() - 0.5) * spread[1]
       p[i * 3 + 2] = (Math.random() - 0.5) * spread[2] - 2
+      if (c) tints[i % tints.length].toArray(c, i * 3)
     }
-    return p
-  }, [count, spread])
+    return [p, c]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [count, spread, palette?.join()])
   const map = useMemo(getDotTexture, [])
 
   useFrame((_, dt) => {
@@ -107,10 +121,13 @@ export function Particles({ count = 400, color = '#9a9a9a', size = 0.035, spread
     <points ref={ref}>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        {colors && <bufferAttribute attach="attributes-color" args={[colors, 3]} />}
       </bufferGeometry>
       <pointsMaterial
         map={map}
-        color={color}
+        color={colors ? '#ffffff' : color}
+        vertexColors={!!colors}
+        blending={colors ? THREE.AdditiveBlending : THREE.NormalBlending}
         size={size}
         sizeAttenuation
         transparent

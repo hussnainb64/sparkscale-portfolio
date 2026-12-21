@@ -3,6 +3,7 @@ import { RevealWords, SectionLabel } from '../components/Reveal'
 import { philosophy } from '../data/site'
 import { gsap } from '../lib/scroll'
 import { useReducedMotion } from '../hooks/useMedia'
+import { Glow } from '../components/Aurora'
 
 export default function Philosophy() {
   const root = useRef(null)
@@ -31,7 +32,9 @@ export default function Philosophy() {
   }, [reduced])
 
   return (
-    <section ref={root} aria-labelledby="philosophy-title" className="relative overflow-hidden bg-ink py-28 md:py-40">
+    <section ref={root} aria-labelledby="philosophy-title" className="relative isolate overflow-hidden py-28 md:py-40">
+      <Glow tone="rose" alpha={0.1} className="-z-10 -left-[15vw] top-[35%] h-[55vw] w-[55vw]" />
+      <Glow tone="mint" alpha={0.08} className="-z-10 -right-[15vw] bottom-[5%] h-[50vw] w-[50vw]" />
       <div className="shell">
         <SectionLabel index="05">Philosophy</SectionLabel>
         <RevealWords
@@ -39,14 +42,14 @@ export default function Philosophy() {
           className="max-w-5xl font-display text-[clamp(2.5rem,6.4vw,5.6rem)] font-semibold leading-[0.95]"
           parts={[
             { text: 'Not Just Code.', break: true },
-            { text: 'Solutions That Matter.', className: 'font-serif-i text-spark text-[1.08em]' },
+            { text: 'Solutions That Matter.', className: 'font-serif-i text-[1.08em]', accent: true },
           ]}
         />
 
         <div className="mt-20 md:mt-28">
           {philosophy.map((p) => (
             <article key={p.number} data-phil className="relative py-12 md:py-16">
-              <div data-line className="absolute inset-x-0 top-0 h-px origin-left bg-line" aria-hidden />
+              <div data-line className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-violet/70 via-azure/30 to-transparent" aria-hidden />
               <div className="grid items-end gap-6 md:grid-cols-12 md:gap-10">
                 <div data-num className="relative md:col-span-5" aria-hidden>
                   <span className="outline-num block font-display text-[clamp(6rem,17vw,15rem)] font-bold leading-[0.8]">
@@ -54,7 +57,7 @@ export default function Philosophy() {
                   </span>
                   <span
                     data-fill
-                    className="absolute inset-0 block font-display text-[clamp(6rem,17vw,15rem)] font-bold leading-[0.8] text-spark"
+                    className="absolute inset-0 block font-display text-[clamp(6rem,17vw,15rem)] font-bold leading-[0.8] text-aurora"
                   >
                     {p.number}
                   </span>

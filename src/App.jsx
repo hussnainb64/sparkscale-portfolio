@@ -4,6 +4,7 @@ import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Cursor from './components/Cursor'
 import ScrollProgress from './components/ScrollProgress'
+import AuroraBackdrop from './components/Aurora'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
 import About from './sections/About'
@@ -53,10 +54,11 @@ export default function App() {
       <AnimatePresence>{loading && <Preloader key="preloader" onDone={done} reduced={reduced} />}</AnimatePresence>
 
       {fine && !reduced && <Cursor />}
+      <AuroraBackdrop />
       <ScrollProgress />
       <Navbar show={!loading} />
 
-      <main id="main" className="grain">
+      <main id="main" className="grain relative z-10">
         <Hero ready={!loading} />
         <About />
         <Services />

@@ -7,6 +7,7 @@ import Magnetic from '../components/Magnetic'
 import EmailLink from '../components/EmailLink'
 import { brand } from '../data/site'
 import { openEmail, setDraft } from '../lib/email'
+import { Glow } from '../components/Aurora'
 
 const empty = { name: '', email: '', subject: '', message: '' }
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
@@ -44,7 +45,7 @@ function Field({ id, label, error, textarea, ...props }) {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-2 text-xs text-spark"
+            className="mt-2 text-xs text-[#ff7a7a]"
           >
             {error}
           </motion.p>
@@ -83,7 +84,10 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line bg-ink-2 py-28 md:py-40">
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden py-28 md:py-40">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+      <Glow tone="violet" alpha={0.22} className="-z-10 right-[-10vw] top-[10%] h-[70vw] w-[70vw] max-w-[1100px] max-h-[1100px]" />
+      <Glow tone="azure" alpha={0.12} className="-z-10 -left-[15vw] bottom-[-10%] h-[50vw] w-[50vw]" />
       <div className="shell grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
         <div>
           <SectionLabel index="06">Contact</SectionLabel>
@@ -92,7 +96,7 @@ export default function Contact() {
             className="font-display text-[clamp(2.5rem,6.2vw,5.4rem)] font-semibold leading-[0.95]"
             parts={[
               { text: 'Have an Idea?', break: true },
-              { text: 'Let’s Build It.', className: 'font-serif-i text-spark text-[1.08em]' },
+              { text: 'Let’s Build It.', className: 'font-serif-i text-[1.08em]', accent: true },
             ]}
           />
           <FadeIn delay={0.1}>
@@ -103,13 +107,13 @@ export default function Contact() {
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <dl className="mt-12 border-t border-line">
+            <dl className="glass mt-12 overflow-hidden rounded-2xl px-5">
               {details.map((d) => (
-                <div key={d.k} className="flex items-center justify-between gap-6 border-b border-line py-4">
+                <div key={d.k} className="flex items-center justify-between gap-6 border-b border-white/[0.06] py-4 last:border-b-0">
                   <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">{d.k}</dt>
                   <dd className="text-right text-bone">
                     {d.email ? (
-                      <EmailLink className="break-all underline decoration-white/20 underline-offset-4 transition-colors hover:text-spark hover:decoration-spark">
+                      <EmailLink className="break-all underline decoration-white/20 underline-offset-4 transition-colors hover:text-glow hover:decoration-violet">
                         {d.v}
                       </EmailLink>
                     ) : (
@@ -125,9 +129,9 @@ export default function Contact() {
             <Magnetic strength={0.2}>
               <EmailLink
                 data-cursor="accent"
-                className="group inline-flex items-center gap-4 rounded-full border border-line py-2 pl-2 pr-6 transition-colors duration-500 hover:border-spark"
+                className="edge glass group inline-flex items-center gap-4 rounded-full py-2 pl-2 pr-6"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-spark text-bone transition-transform duration-500 group-hover:rotate-[-12deg]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-aurora text-ink shadow-[0_8px_30px_-8px_rgb(155_133_255/0.8)] transition-transform duration-500 group-hover:rotate-[-12deg]">
                   <Mail className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
@@ -146,7 +150,7 @@ export default function Contact() {
               e.preventDefault()
               submit()
             }}
-            className="rounded-[26px] border border-line bg-ink p-6 sm:p-10"
+            className="edge edge-soft glass glass-blur relative rounded-[28px] p-6 sm:p-10"
             aria-describedby="form-note"
           >
             <div className="grid gap-7 sm:grid-cols-2">
@@ -193,9 +197,9 @@ export default function Contact() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="mt-5 flex items-start gap-2 rounded-xl border border-line bg-ink-2 p-4 text-sm text-bone"
+                  className="mt-5 flex items-start gap-2 rounded-xl border border-mint/25 bg-mint/[0.06] p-4 text-sm text-bone"
                 >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-spark" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-mint" aria-hidden />
                   {sent === 'gmail'
                     ? 'Gmail opened in a new tab with your message filled in. Press Send there to deliver it.'
                     : 'Your email app opened with your message filled in. Press Send there to deliver it.'}

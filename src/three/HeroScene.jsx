@@ -4,7 +4,7 @@ import { ContactShadows, PerformanceMonitor, RoundedBox } from '@react-three/dre
 import * as THREE from 'three'
 import { scrollState } from '../lib/scroll'
 import { markHeroReady } from '../lib/ready'
-import { LOGO_BAR, Particles, StarMaterial, StudioEnvironment, damp, pointer, useStarGeometry } from './shared'
+import { AURORA, LOGO_BAR, Particles, StarMaterial, StudioEnvironment, damp, pointer, useStarGeometry } from './shared'
 
 /*
  * Composition mirrors the official mark (measured from the 1024px PNG):
@@ -62,18 +62,60 @@ function Star({ introRef }) {
   )
 }
 
+/** Two thin rings of light orbiting the mark, tinted from the aurora palette. */
 function Orbit() {
-  const ref = useRef()
+  const a = useRef()
+  const b = useRef()
   useFrame((_, dt) => {
-    if (ref.current) ref.current.rotation.z += dt * 0.05
+    if (a.current) a.current.rotation.z += dt * 0.05
+    if (b.current) b.current.rotation.z -= dt * 0.03
   })
   return (
-    <group rotation={[Math.PI / 2.3, 0.2, 0]} position={[CENTER.x, 1.6, 0]}>
-      <mesh ref={ref}>
-        <torusGeometry args={[3.2, 0.006, 8, 160]} />
-        <meshBasicMaterial color="#f4f4f0" transparent opacity={0.18} />
-      </mesh>
-    </group>
+    <>
+      <group rotation={[Math.PI / 2.3, 0.2, 0]} position={[CENTER.x, 1.6, 0]}>
+        <mesh ref={a}>
+          <torusGeometry args={[3.2, 0.008, 8, 180]} />
+          <meshBasicMaterial color={AURORA.violet} transparent opacity={0.45} blending={THREE.AdditiveBlending} depthWrite={false} />
+        </mesh>
+      </group>
+      <group rotation={[Math.PI / 1.9, -0.35, 0.3]} position={[CENTER.x, 1.9, 0]}>
+        <mesh ref={b}>
+          <torusGeometry args={[3.9, 0.005, 8, 180]} />
+          <meshBasicMaterial color={AURORA.mint} transparent opacity={0.28} blending={THREE.AdditiveBlending} depthWrite={false} />
+        </mesh>
+      </group>
+    </>
+  )
+}
+
+/** Soft disc of coloured light behind the mark: one textured quad, additive. */
+let haloTexture
+function getHaloTexture() {
+  if (haloTexture) return haloTexture
+  const c = document.createElement('canvas')
+  c.width = c.height = 256
+  const ctx = c.getContext('2d')
+  const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128)
+  g.addColorStop(0, 'rgba(155,133,255,0.55)')
+  g.addColorStop(0.45, 'rgba(90,168,255,0.18)')
+  g.addColorStop(1, 'rgba(0,0,0,0)')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 256, 256)
+  haloTexture = new THREE.CanvasTexture(c)
+  return haloTexture
+}
+
+function Halo() {
+  const ref = useRef()
+  const map = useMemo(getHaloTexture, [])
+  useFrame((state) => {
+    if (ref.current) ref.current.material.opacity = 0.85 + Math.sin(state.clock.elapsedTime * 0.7) * 0.15
+  })
+  return (
+    <mesh ref={ref} position={[CENTER.x, 1.9, -2.2]}>
+      <planeGeometry args={[11, 11]} />
+      <meshBasicMaterial map={map} transparent blending={THREE.AdditiveBlending} depthWrite={false} />
+    </mesh>
   )
 }
 
@@ -101,7 +143,7 @@ function Fragments({ count = 6 }) {
   return items.map((it, i) => (
     <mesh key={i} ref={(m) => (refs.current[i] = m)} position={it.pos}>
       <octahedronGeometry args={[it.size, 0]} />
-      <meshStandardMaterial color="#1a1a1a" metalness={0.9} roughness={0.3} />
+      <meshStandardMaterial color="#2a2840" metalness={1} roughness={0.15} envMapIntensity={1.6} />
     </mesh>
   ))
 }
@@ -153,10 +195,11 @@ function Structure({ ready, reduced, mobile, lowPower, stacked }) {
           {H.map((h, i) => (
             <Pillar key={i} index={i} height={h} introRef={introRef} />
           ))}
+          <Halo />
           <Star introRef={introRef} />
           {/* Matte plinth grounding the structure */}
           <RoundedBox args={[3.1, 0.08, 1.1]} radius={0.03} smoothness={2} position={[PITCH, -0.06, 0]}>
-            <meshStandardMaterial color="#0f0f0f" metalness={0.5} roughness={0.65} />
+            <meshStandardMaterial color="#10111c" metalness={0.7} roughness={0.45} />
           </RoundedBox>
           <Orbit />
           {!mobile && <Fragments />}
@@ -197,10 +240,19 @@ export default function HeroScene({ ready, reduced, mobile, stacked, active }) {
       <PerformanceMonitor onDecline={() => setLowPower(true)} flipflops={2} />
       <ambientLight intensity={0.25} />
       <directionalLight position={[5, 8, 6]} intensity={1.3} />
-      <directionalLight position={[-6, 2, -4]} intensity={0.5} color="#c8d0ff" />
+      <directionalLight position={[-6, 2, -4]} intensity={0.9} color={AURORA.violet} />
+      <pointLight position={[5, -1, 3]} intensity={3} distance={12} color={AURORA.azure} />
+      <pointLight position={[-4, -2, 2]} intensity={1.2} distance={10} color={AURORA.mint} />
       <StudioEnvironment />
       <Structure ready={ready} reduced={reduced} mobile={mobile} lowPower={lowPower} stacked={stacked} />
-      <Particles count={mobile || lowPower ? 140 : 520} spread={[18, 11, 10]} speed={reduced ? 0 : 0.012} />
+      <Particles
+        count={mobile || lowPower ? 160 : 560}
+        palette={[AURORA.violet, AURORA.azure, AURORA.mint, AURORA.rose, '#c9cbe0', '#c9cbe0']}
+        size={0.04}
+        spread={[18, 11, 10]}
+        speed={reduced ? 0 : 0.012}
+        opacity={0.75}
+      />
       <Particles count={mobile ? 10 : 32} color="#ef2929" size={0.05} spread={[14, 9, 6]} speed={reduced ? 0 : -0.02} opacity={0.85} />
     </Canvas>
   )

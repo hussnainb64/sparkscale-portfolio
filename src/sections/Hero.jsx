@@ -6,6 +6,8 @@ import { gsap, ScrollTrigger, scrollState, scrollToId } from '../lib/scroll'
 import { useInView, useIsMobile, useReducedMotion, useWideHero } from '../hooks/useMedia'
 import SceneBoundary, { webglAvailable } from '../components/SceneBoundary'
 import { markHeroReady } from '../lib/ready'
+import { Glow } from '../components/Aurora'
+import FloatingCards from './HeroCards'
 
 const HeroScene = lazy(() => import('../three/HeroScene'))
 const ease = [0.16, 1, 0.3, 1]
@@ -71,13 +73,13 @@ export default function Hero({ ready }) {
       id="home"
       ref={section}
       aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden wide:flex-row wide:items-center"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden wide:flex-row wide:items-center"
     >
       {/* 3D scene — its own block above the copy on phones/tablets/portrait windows,
           a full-bleed backdrop only on large landscape windows, so text never overlaps it. */}
       <div
         ref={sceneWrap}
-        className="relative mt-16 h-[clamp(240px,42svh,520px)] w-full shrink-0 wide:absolute wide:inset-0 wide:mt-0 wide:h-auto"
+        className="relative mt-16 h-[clamp(240px,42svh,520px)] w-full shrink-0 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_78%,transparent)] wide:absolute wide:inset-0 wide:mt-0 wide:h-auto wide:[mask-image:none]"
       >
         {gl ? (
           <SceneBoundary fallback={<HeroFallback />} onError={markHeroReady}>
@@ -88,18 +90,26 @@ export default function Hero({ ready }) {
         ) : (
           <HeroFallback />
         )}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink to-transparent wide:hidden" />
       </div>
-      {/* Legibility veil behind the copy (overlay layout only) */}
+      {/* Coloured light pooled behind the scene, and a legibility veil behind the copy */}
+      <Glow tone="violet" alpha={0.32} className="-z-10 left-1/2 top-[8%] h-[70vh] w-[70vh] -translate-x-1/2 wide:left-auto wide:right-[4%] wide:top-[12%] wide:h-[80vh] wide:w-[80vh] wide:translate-x-0" />
+      <Glow tone="azure" alpha={0.18} className="-z-10 right-[-10%] top-[40%] hidden h-[60vh] w-[60vh] wide:block" />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink/90 via-ink/30 to-transparent wide:block"
+        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink/85 via-ink/25 to-transparent wide:block"
       />
+      {gl && !mobile && wideLayout && <FloatingCards ready={ready} reduced={reduced} />}
 
       <div ref={content} className="shell relative z-10 pb-16 pt-4 sm:pb-20 wide:py-0">
         <div className="max-w-[780px]">
-          <motion.p {...fade(0.2)} className="mb-7 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.28em] text-mute sm:text-[11px]">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-spark" aria-hidden />
+          <motion.p
+            {...fade(0.2)}
+            className="edge edge-soft glass glass-blur mb-8 inline-flex items-center gap-3 rounded-full py-2 pl-3 pr-4 font-mono text-[9.5px] uppercase tracking-[0.22em] text-bone/80 sm:text-[11px] sm:tracking-[0.26em]"
+          >
+            <span className="relative inline-flex h-2 w-2" aria-hidden>
+              <span className="absolute inset-0 animate-[ping-soft_2.4s_ease-out_infinite] rounded-full bg-mint" />
+              <span className="relative inline-block h-2 w-2 rounded-full bg-mint" />
+            </span>
             Independent Software Developer &amp; Digital Creator
           </motion.p>
 
@@ -112,7 +122,7 @@ export default function Hero({ ready }) {
             className="font-display text-[clamp(2.75rem,8.4vw,7.25rem)] font-semibold leading-[0.95]"
             parts={[
               { text: 'Turning Ideas Into', break: true },
-              { text: 'Digital Reality.', className: 'font-serif-i text-spark text-[1.08em]' },
+              { text: 'Digital Reality.', className: 'font-serif-i text-[1.08em]', accent: true },
             ]}
           />
 
@@ -161,8 +171,8 @@ export default function Hero({ ready }) {
         aria-label="Scroll to About section"
       >
         Scroll
-        <span className="relative h-12 w-px overflow-hidden bg-line" aria-hidden>
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2s_cubic-bezier(0.76,0,0.24,1)_infinite] bg-spark" />
+        <span className="relative h-12 w-px overflow-hidden bg-white/10" aria-hidden>
+          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2s_cubic-bezier(0.76,0,0.24,1)_infinite] bg-gradient-to-b from-violet to-mint" />
         </span>
       </motion.a>
     </section>

@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Edges, PresentationControls } from '@react-three/drei'
 import * as THREE from 'three'
-import { LOGO_BAR, Particles, StarMaterial, StudioEnvironment, useStarGeometry } from './shared'
+import { AURORA, LOGO_BAR, Particles, StarMaterial, StudioEnvironment, useStarGeometry } from './shared'
 
 /*
  * "Behind the Scale": an exploded three-layer stack — Interface, Logic, Data —
@@ -20,8 +20,8 @@ function Plate({ y, children, index, reduced }) {
     <group ref={ref} position={[0, y, 0]}>
       <mesh>
         <boxGeometry args={[2.6, 0.07, 1.7]} />
-        <meshStandardMaterial color="#121212" metalness={0.85} roughness={0.32} />
-        <Edges color="#f4f4f0" threshold={20} transparent opacity={0.35} />
+        <meshStandardMaterial color="#12131f" metalness={0.85} roughness={0.3} />
+        <Edges color={AURORA.violet} threshold={20} transparent opacity={0.55} />
       </mesh>
       {children}
     </group>
@@ -84,12 +84,12 @@ function OrbitingStar({ reduced }) {
   )
 }
 
-/** A thin red spine connecting the layers. */
+/** A thin spine of light connecting the layers. */
 function Spine() {
   return (
     <mesh position={[1.15, 0, 0.7]}>
       <cylinderGeometry args={[0.008, 0.008, 2.6, 6]} />
-      <meshBasicMaterial color="#ef2929" />
+      <meshBasicMaterial color={AURORA.mint} />
     </mesh>
   )
 }
@@ -131,6 +131,7 @@ export default function AboutScene({ active, reduced, mobile }) {
     >
       <ambientLight intensity={0.3} />
       <directionalLight position={[4, 6, 3]} intensity={1.2} />
+      <pointLight position={[-3, 1, 3]} intensity={3} distance={10} color={AURORA.violet} />
       <StudioEnvironment />
       <PresentationControls
         global={false}
@@ -143,7 +144,7 @@ export default function AboutScene({ active, reduced, mobile }) {
       >
         <Stack reduced={reduced} />
       </PresentationControls>
-      <Particles count={mobile ? 60 : 160} spread={[9, 7, 7]} size={0.03} speed={reduced ? 0 : 0.01} opacity={0.5} />
+      <Particles count={mobile ? 60 : 160} palette={[AURORA.violet, AURORA.azure, AURORA.mint, '#c9cbe0']} spread={[9, 7, 7]} size={0.035} speed={reduced ? 0 : 0.01} opacity={0.5} />
     </Canvas>
   )
 }

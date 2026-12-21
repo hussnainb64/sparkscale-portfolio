@@ -49,11 +49,11 @@ export default function ScreenGallery({ id, title, screens, size = [1096, 569] }
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0d0d] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]">
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(155,133,255,0.06)]">
         <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-rose/50" />
+          <span className="h-2.5 w-2.5 rounded-full bg-violet/50" />
+          <span className="h-2.5 w-2.5 rounded-full bg-mint/50" />
           <span className="ml-3 truncate font-mono text-[10px] text-mute">
             {title} — {screens[active].label}
           </span>
@@ -101,7 +101,7 @@ export default function ScreenGallery({ id, title, screens, size = [1096, 569] }
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             className={`relative shrink-0 overflow-hidden rounded-full border px-3.5 py-1.5 text-xs transition-colors duration-300 ${
-              i === active ? 'border-white/25 text-bone' : 'border-line text-mute hover:text-bone'
+              i === active ? 'border-violet/40 bg-violet/10 text-bone' : 'border-line bg-white/[0.02] text-mute hover:text-bone'
             }`}
           >
             {s.label}
@@ -110,7 +110,7 @@ export default function ScreenGallery({ id, title, screens, size = [1096, 569] }
               <span
                 key={`${active}-${auto}`}
                 aria-hidden
-                className="absolute bottom-0 left-0 h-px w-full origin-left bg-spark"
+                className="absolute bottom-0 left-0 h-px w-full origin-left bg-aurora"
                 style={{ animation: `galleryprogress ${INTERVAL}ms linear forwards` }}
               />
             )}

@@ -46,7 +46,17 @@ There is no backend or email service yet, so the form never claims to send anyth
 
 `public/brand/` holds the official SparkScale logo files, copied unchanged. `og-card-2.jpg` is the 1200×630 link-preview card for WhatsApp, LinkedIn and Facebook. Everything on it sits in the centre square, because WhatsApp shows a square thumbnail cropped from the middle. It is built around an exact vector trace of the mark; its source is `og-card.html` in the SparkScale Promo folder. The favicons (`favicon.ico`, `favicon-96.png`, `favicon-192.png`, `apple-touch-icon.png`, `icon-512.png`) are the official dark mark, re-framed so it fits inside a circle. The icons Google Search uses (`favicon.ico` at 48px, plus 96px and 192px) are multiples of 48px, which Google requires. The preloader animates an exact vector trace of the mark (`AnimatedMark` in `src/components/Logo.jsx`), measured from the original PNG, so the three bars and the star can move separately.
 
+## Design system
+
+- **Colours** are tokens in `src/index.css` (`@theme`). The logo keeps its own silver and red; red (`spark`) is reserved for the mark and for form errors. The ambient "aurora" colours (`rose`, `violet`, `azure`, `mint`) light everything else, and `glow` is the single accent for small marks such as section numbers.
+- **Utilities:** `.glass` (translucent surface), `.glass-blur` (adds backdrop blur, used only where content scrolls behind), `.edge` (animated gradient border that lights on hover/focus; `.edge-on` keeps it lit, `.edge-soft` keeps it faint), `.text-aurora` / `.bg-aurora` (the brand gradient).
+- **Headline accents:** give a `RevealWords` part `accent: true` to paint its words with the gradient.
+- **Light:** `src/components/Aurora.jsx` has the fixed page backdrop and `Glow`, a soft pool of colour that each section places for depth. The 3D scenes take the same palette from `AURORA` in `src/three/shared.jsx`.
+- **Hero cards** (`src/sections/HeroCards.jsx`) take their text from `site.js`, so they update with the content. They only show on large landscape windows.
+
 ## Performance and accessibility notes
+
+- The page backdrop and glows are plain CSS gradients that move with transforms only (no canvas, no blur filters). The gradient borders animate only while hovered or focused.
 
 - The 3D scenes are code-split and lazy-loaded. The About scene only mounts when you scroll near it, and both scenes stop rendering when off-screen.
 - The hero drops to lower resolution and turns off its contact shadow if the device can't hold its frame rate. Phones get fewer particles and no shadows.

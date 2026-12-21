@@ -6,6 +6,7 @@ import { lockScroll, scrollToId } from '../lib/scroll'
 import { LogoMark } from './Logo'
 import EmailLink from './EmailLink'
 import Button from './Button'
+import { Glow } from './Aurora'
 
 export default function Navbar({ show }) {
   const [scrolled, setScrolled] = useState(false)
@@ -63,7 +64,7 @@ export default function Navbar({ show }) {
         <nav
           aria-label="Primary"
           className={`mx-auto flex max-w-[1360px] items-center justify-between rounded-full border py-2 pl-3 pr-2 transition-all duration-500 sm:pl-4 ${
-            scrolled ? 'border-line bg-ink/70 backdrop-blur-xl' : 'border-transparent bg-transparent'
+            scrolled ? 'edge edge-soft glass glass-blur border-white/10 bg-ink/80' : 'border-transparent bg-transparent'
           }`}
         >
           <a href="#home" onClick={go('home')} className="flex items-center gap-2.5" aria-label="SparkScale — back to top">
@@ -78,7 +79,7 @@ export default function Navbar({ show }) {
                   href={`#${id}`}
                   onClick={go(id)}
                   aria-current={active === id ? 'true' : undefined}
-                  className={`group relative block px-4 py-2 text-[13px] tracking-wide transition-colors duration-300 ${
+                  className={`group relative isolate block rounded-full px-4 py-2 text-[13px] tracking-wide transition-colors duration-300 ${
                     active === id ? 'text-bone' : 'text-mute hover:text-bone'
                   }`}
                 >
@@ -90,12 +91,16 @@ export default function Navbar({ show }) {
                       {label}
                     </span>
                   </span>
-                  <span
-                    aria-hidden
-                    className={`absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-spark transition-opacity duration-300 ${
-                      active === id ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
+                  {active === id && (
+                    <motion.span
+                      layoutId="nav-active"
+                      aria-hidden
+                      className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-white/[0.06]"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    >
+                      <span className="absolute -bottom-px left-1/2 h-px w-6 -translate-x-1/2 bg-aurora" />
+                    </motion.span>
+                  )}
                 </a>
               </li>
             ))}
@@ -114,7 +119,7 @@ export default function Navbar({ show }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-bone lg:hidden"
+              className="glass inline-flex h-11 w-11 items-center justify-center rounded-full text-bone lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -129,13 +134,15 @@ export default function Navbar({ show }) {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="fixed inset-0 z-40 flex flex-col bg-ink/95 px-6 pb-10 pt-28 backdrop-blur-xl lg:hidden"
+            className="glass-blur fixed inset-0 z-40 flex flex-col overflow-hidden bg-ink/90 px-6 pb-10 pt-28 lg:hidden"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           >
-            <ul className="flex flex-1 flex-col justify-center gap-1">
+            <Glow tone="violet" alpha={0.3} className="-right-1/3 -top-1/4 h-[80vw] w-[80vw]" />
+            <Glow tone="mint" alpha={0.14} className="-bottom-1/4 -left-1/3 h-[90vw] w-[90vw]" />
+            <ul className="relative flex flex-1 flex-col justify-center gap-1">
               {navLinks.map(({ id, label }, i) => (
                 <li key={id} className="overflow-hidden">
                   <motion.a
@@ -148,8 +155,8 @@ export default function Navbar({ show }) {
                     exit={{ y: '100%' }}
                     transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 + i * 0.05 }}
                   >
-                    <span className="font-mono text-xs text-spark">0{i + 1}</span>
-                    <span className={active === id ? 'text-bone' : 'text-bone/70'}>{label}</span>
+                    <span className="font-mono text-xs text-glow">0{i + 1}</span>
+                    <span className={active === id ? 'text-aurora' : 'text-bone/70'}>{label}</span>
                   </motion.a>
                 </li>
               ))}
@@ -158,7 +165,7 @@ export default function Navbar({ show }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { delay: 0.5 } }}
               exit={{ opacity: 0 }}
-              className="flex flex-col gap-4 border-t border-line pt-6 text-sm text-mute"
+              className="relative flex flex-col gap-4 border-t border-line pt-6 text-sm text-mute"
             >
               <EmailLink className="text-bone">{brand.email}</EmailLink>
             </motion.div>

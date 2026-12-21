@@ -4,6 +4,7 @@ import { scrollToId } from '../lib/scroll'
 import { LogoMark } from './Logo'
 import EmailLink from './EmailLink'
 import Magnetic from './Magnetic'
+import { Glow } from './Aurora'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -14,8 +15,10 @@ export default function Footer() {
   const socials = Object.entries(brand.socials).filter(([, url]) => url)
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink">
-      <div className="shell pb-10 pt-20">
+    <footer className="relative z-10 overflow-hidden border-t border-line bg-ink/60">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/60 to-transparent" />
+      <Glow tone="violet" alpha={0.2} className="-bottom-1/2 left-1/2 h-[80vh] w-[120vw] -translate-x-1/2" />
+      <div className="shell relative pb-10 pt-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <a href="#home" onClick={go('home')} className="inline-flex items-center gap-3" aria-label="SparkScale — back to top">
@@ -30,7 +33,7 @@ export default function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-y-2.5">
               {navLinks.map(({ id, label }) => (
                 <li key={id}>
-                  <a href={`#${id}`} onClick={go(id)} className="text-sm text-bone/80 transition-colors hover:text-spark">
+                  <a href={`#${id}`} onClick={go(id)} className="text-sm text-bone/80 transition-colors hover:text-glow">
                     {label}
                   </a>
                 </li>
@@ -42,11 +45,11 @@ export default function Footer() {
             <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">Get in touch</h2>
             <ul className="mt-5 space-y-2.5 text-sm">
               <li>
-                <EmailLink className="text-bone/80 transition-colors hover:text-spark">{brand.email}</EmailLink>
+                <EmailLink className="text-bone/80 transition-colors hover:text-glow">{brand.email}</EmailLink>
               </li>
               {socials.map(([name, url]) => (
                 <li key={name}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize text-bone/80 transition-colors hover:text-spark">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize text-bone/80 transition-colors hover:text-glow">
                     {name}
                   </a>
                 </li>
@@ -56,7 +59,7 @@ export default function Footer() {
         </div>
 
         <div aria-hidden className="pointer-events-none mt-20 select-none overflow-hidden">
-          <div className="whitespace-nowrap text-center font-display text-[min(12.4vw,172px)] font-bold uppercase leading-[0.78] tracking-[-0.04em] text-white/[0.04]">
+          <div className="whitespace-nowrap text-center font-display text-[min(12.4vw,172px)] font-bold uppercase leading-[0.78] tracking-[-0.04em] bg-gradient-to-b from-white/[0.09] to-white/[0] bg-clip-text text-transparent">
             SparkScale
           </div>
         </div>
@@ -69,7 +72,7 @@ export default function Footer() {
             <a
               href="#home"
               onClick={go('home')}
-              className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 transition-colors hover:border-bone/40 hover:text-bone"
+              className="edge glass inline-flex items-center gap-2 rounded-full px-4 py-2 transition-colors hover:text-bone"
             >
               Back to top <ArrowUp className="h-3.5 w-3.5" aria-hidden />
             </a>
