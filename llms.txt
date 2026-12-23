@@ -1,0 +1,29 @@
+# SparkScale
+
+> SparkScale is the software development and AI engineering brand of Hussnain Ali: modern websites, full-stack web applications, business management systems and AI-powered digital solutions.
+
+SparkScale is run by Hussnain Ali. Contact: sparkscale75@gmail.com. The contact form on the homepage does not store or send anything by itself: it opens Gmail (or the email app on your phone) with your message filled in, so you review it and press send.
+
+## Pages
+
+- [Home](https://sparkscale.online/): what SparkScale does, its services, projects, skills and contact form
+- [About](https://sparkscale.online/about/): who Hussnain Ali is and how SparkScale works
+- [Contact](https://sparkscale.online/contact/): how to get in touch about a project
+- [Privacy](https://sparkscale.online/privacy/): what the site does, and does not do, with your data
+- [Homepage as Markdown](https://sparkscale.online/index.md): the full homepage content in plain Markdown
+
+## Services
+
+- Web Development: Modern responsive websites, Business websites, Landing pages, Performance optimization
+- Full-Stack Development: Frontend and backend systems, REST APIs, Database integration, Authentication systems
+- Custom Management Systems: Inventory management, Billing and invoicing, Business dashboards, Reporting and analytics
+- UI/UX Development: Modern interfaces, Responsive experiences, Interactive components, User-focused design
+- AI Engineering & Integration: AI-powered features, Intelligent assistants, LLM and API integrations, Workflow automation
+- Website Deployment & Maintenance: Hosting configuration, Domain setup, Deployment, Ongoing maintenance
+
+## Projects
+
+- [Jalalpur Interior Wall Trend](https://www.jalalpurinterior.com/login) (Inventory Management System): A business management platform designed to streamline inventory, billing, stock tracking, customer transactions, and business operations.
+- SparkScale IMS (Manufacturing Inventory Software): Desktop inventory and production software for manufacturers. It runs fully offline on the office network, with no internet needed, and can also be used online. Owners, administrators and employees each sign in to their own role, and the server enforces what each role can see and do.
+- Lexify (LegalTech Web Application): A legal technology platform that lets people create, sign and send legal notices online, find lawyers near them and book appointments. An AI assistant answers questions in English, Urdu or Roman Urdu. Users, lawyers and administrators each have their own panel.
+- AgentForge (AI Agent Platform): A platform for building, testing and running AI agents. You describe an agent in your own words and the builder sets it up, then give it knowledge bases to answer from and automations that run it on a schedule. Teams share a workspace with roles, credits and billing, and can publish their best agents to a moderated public directory.
