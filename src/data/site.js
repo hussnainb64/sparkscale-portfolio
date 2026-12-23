@@ -156,6 +156,39 @@ export const projects = [
     liveUrl: '',
     sourceUrl: '',
   },
+  {
+    id: 'agentforge',
+    number: '04',
+    title: 'AgentForge',
+    category: 'AI Agent Platform',
+    description:
+      'A platform for building, testing and running AI agents. You describe an agent in your own words and the builder sets it up, then give it knowledge bases to answer from and automations that run it on a schedule. Teams share a workspace with roles, credits and billing, and can publish their best agents to a moderated public directory.',
+    tech: ['Google Gemini', 'Gemini Embedding', 'Retrieval (RAG)', 'AI agents', 'Workflow automation'],
+    features: [
+      'Create agents from a description',
+      'Chat with answers from your documents',
+      'Knowledge bases from files, text and web pages',
+      'Scheduled and triggered automations',
+      'Testing lab with prompt-injection checks',
+      'Monitoring of runs, failures and credits',
+      'Workspaces, members and roles',
+      'Public agent directory',
+    ],
+    // Screenshots of a demo workspace (Brightleaf Studio) with sample agents. No real accounts or customer data.
+    screenSize: [1280, 800],
+    screens: [
+      { src: '/projects/agentforge/overview.webp', label: 'Overview', alt: 'AgentForge workspace overview with available credits, agents, documents and members' },
+      { src: '/projects/agentforge/create-agent.webp', label: 'Create an agent', alt: 'Create an AI agent by describing it in your own words, with model choice and starter templates' },
+      { src: '/projects/agentforge/chat.webp', label: 'Agent chat', alt: 'Support Desk Assistant chat answering return and refund questions from its knowledge base' },
+      { src: '/projects/agentforge/knowledge-base.webp', label: 'Knowledge base', alt: 'Help center knowledge base with documents, ways to add knowledge and the agents allowed to read it' },
+      { src: '/projects/agentforge/automation-builder.webp', label: 'Automation builder', alt: 'Weekly market brief automation that runs on a schedule and asks an agent to write the brief' },
+      { src: '/projects/agentforge/testing-lab.webp', label: 'Testing lab', alt: 'Agent tests including standard prompt-injection attacks, with version and repeat options' },
+      { src: '/projects/agentforge/monitoring.webp', label: 'Monitoring', alt: 'Monitoring of agent runs, failures, slowest runs and credits, plus automation status' },
+      { src: '/projects/agentforge/directory.webp', label: 'Agent directory', alt: 'Public agent directory with search, categories and moderated agents anyone can try' },
+    ],
+    liveUrl: '',
+    sourceUrl: '',
+  },
 ]
 
 export const technologies = [
