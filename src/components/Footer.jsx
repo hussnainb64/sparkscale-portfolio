@@ -67,6 +67,18 @@ export default function Footer() {
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs text-mute sm:flex-row sm:items-center">
           <p>
             © {year} {brand.name} · {brand.founder}. All rights reserved.
+            {[
+              ['/about/', 'About'],
+              ['/contact/', 'Contact'],
+              ['/privacy/', 'Privacy'],
+            ].map(([href, label]) => (
+              <span key={href}>
+                {' · '}
+                <a href={href} className="transition-colors hover:text-bone">
+                  {label}
+                </a>
+              </span>
+            ))}
           </p>
           <Magnetic strength={0.3}>
             <a

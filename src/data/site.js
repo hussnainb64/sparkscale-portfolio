@@ -9,7 +9,7 @@ export const brand = {
   // Add real URLs here when they exist; empty values are hidden everywhere.
   socials: {
     linkedin: '',
-    github: '',
+    github: 'https://github.com/hussnainb64',
   },
 }
 

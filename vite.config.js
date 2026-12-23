@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { homeFallback, homeMarkdown, jsonLd, llmsTxt, sitemapPaths, staticPages } from './seo/agentFiles.js'
 
 /**
  * SEO helper.
@@ -14,28 +15,42 @@ function siteMeta(siteUrl) {
     name: 'sparkscale-site-meta',
     transformIndexHtml(html) {
       if (!url) html = html.replace(/\s*<[^>]*%SITE_URL%[^>]*data-optional[^>]*>/g, '')
-      return html.replace(/ data-optional/g, '').replace(/%SITE_URL%/g, url)
+      return html
+        .replace('<!--%JSON_LD%-->', jsonLd(url))
+        .replace('<!--%HOME_FALLBACK%-->', homeFallback())
+        .replace(/ data-optional/g, '')
+        .replace(/%SITE_URL%/g, url)
     },
     generateBundle() {
-      const robots = ['User-agent: *', 'Allow: /']
+      // Content-Signal (contentsignals.org): search engines and AI assistants may
+      // read and cite the site; it may not be used to train AI models.
+      const robots = ['User-agent: *', 'Content-Signal: search=yes, ai-input=yes, ai-train=no', 'Allow: /']
+      const emit = (fileName, source) => this.emitFile({ type: 'asset', fileName, source })
       if (url) {
+        const today = new Date().toISOString().slice(0, 10)
         robots.push('', `Sitemap: ${url}/sitemap.xml`)
-        this.emitFile({
-          type: 'asset',
-          fileName: 'sitemap.xml',
-          source: `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${url}/</loc>
-    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
+        const entries = sitemapPaths.map(
+          (path) => `  <url>
+    <loc>${url}${path}</loc>
+    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+    <priority>${path === '/' ? '1.0' : '0.5'}</priority>
+  </url>`,
+        )
+        emit(
+          'sitemap.xml',
+          `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join('\n')}
 </urlset>
 `,
-        })
+        )
+        // Agent-readable copies of the site, built from src/data/site.js (see seo/agentFiles.js).
+        emit('llms.txt', llmsTxt(url))
+        emit('index.md', homeMarkdown(url))
+        for (const [fileName, source] of Object.entries(staticPages(url))) emit(fileName, source)
       }
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots.join('\n') + '\n' })
+      emit('robots.txt', robots.join('\n') + '\n')
     },
   }
 }

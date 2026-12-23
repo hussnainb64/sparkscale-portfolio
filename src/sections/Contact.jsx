@@ -142,6 +142,8 @@ export default function Contact() {
         <FadeIn delay={0.1}>
           <form
             noValidate
+            toolname="contact_sparkscale"
+            tooldescription={`Write a project enquiry to ${brand.name} (${brand.email}). Submitting opens Gmail or the email app with the message filled in, for the visitor to review and send.`}
             onSubmit={(e) => {
               e.preventDefault()
               submit()
